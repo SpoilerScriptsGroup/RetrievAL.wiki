@@ -4,7 +4,7 @@
 HowToSSGに則り、`[subject]`を*項目*、`[attribute]`を*属性*と称します
 
 ## What's new in SpoilerAL ver 6.3?
-主概要は[README](../../blob/master/README.md)をご覧頂くとして、version : 6.3ではスコープ付き変数が導入されました  
+主概要は[README](../blob/master/README.md)をご覧頂くとして、version : 6.3ではスコープ付き変数が導入されました  
 これによりSSGヘッダ6.2以降で、グローバル変数およびローカル変数がサポートされます  
 またSSGヘッダVerに関係なく、多段適用式（`enabled`, `replace`）に評価順序が付きます  
 *※従来は属性アドレス順≒アロケータ依存の順不同でした。外側からの評価に変わります*  
