@@ -12,7 +12,7 @@ HowToSSGに則り、`[subject]`を*項目*、`[attribute]`を*属性*と称し�
 * ゲームバージョンが異なるか、環境依存となるアドレスが指定されています
 
 ## What's new in SpoilerAL ver 6.4?
-履歴は[README](../blob/master/README.md)をご覧頂くとして、version : 6.3から動的スコープ変数が導入されました  
+来歴は[README](../blob/master/README.md)をご覧頂くとして、version : 6.3から動的スコープ変数が導入されました  
 これによりSSGヘッダ`6.2`以降で、グローバル変数およびローカル変数がサポートされます  
 また**version : 6.4**以降で多段適用式（`replace`, `enabled`, `scope`）に評価順序が付きます  
 *※6.2以前は属性アドレス順≒アロケータ依存、6.3はソートが不完全…6.4で保証されます*  
