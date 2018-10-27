@@ -41,11 +41,11 @@ SSGバージョン`6.4`を宣言すると、`dir`で下位項目の一括書き�
 [/group]
 [/involve]
 
-[subject]階層拡張時に演算する:dir,@data = MName::nul:=.data
+[subject]階層拡張時に演算:dir,@data = MName::nul:=.data
 	[replace]_@data,TEST->Label
 [back]
 
-[subject]階層拡張時に反復する:dir,TEST->Label,@i++;MName::nul:=.data,0x40000000,0x40000000
+[subject]階層拡張時に反復:dir,TEST->Label,@i++;MName::nul:=.data,0x40000000,0x40000000
 	[subject]<# @i, 拡張%u回目 #>:split,label
 [back]
 ```
