@@ -1,4 +1,4 @@
-# TIPS for SpoilerAL ver 6.4
+# TIPS for SpoilerAL version 6.4
 リポジトリ管理者（≠修正パッチ原作者）によるSSG記述TIPSです  
 執筆時点での実装（≠仕様）を説くものであり、内容は保証できません  
 HowToSSGに則り、`[subject]`を*項目*、`[attribute]`を*属性*と称します
