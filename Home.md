@@ -1,4 +1,4 @@
-# TIPS for SpoilerAL version 6.4
+# TIPS for SpoilerAL ver 6.4
 リポジトリ管理者（≠修正パッチ原作者）によるSSG記述TIPSです  
 執筆時点での実装（≠仕様）を説くものであり、内容は保証できません  
 HowToSSGに則り、`[subject]`を*項目*、`[attribute]`を*属性*と称します
@@ -13,7 +13,7 @@ HowToSSGに則り、`[subject]`を*項目*、`[attribute]`を*属性*と称し�
 > 無効なアドレスにアクセスしようとしています。
 * ゲームバージョンが異なるか、環境依存となるアドレスが指定されています
 
-## What's new in SpoilerAL ver 6.4?
+## What's new in SpoilerAL version 6.4?
 来歴は[README](../blob/develop/README.md)をご覧頂くとして、**version : 6.3**から動的スコープ変数が導入されました  
 これによりSSG`6.2`以降でグローバル変数、`6.4`以降でローカル変数がサポートされます  
 SSGヘッダ`6.3`以降は動的スコープ変数に備え、**後述の破壊的な挙動修正も適用します**  
