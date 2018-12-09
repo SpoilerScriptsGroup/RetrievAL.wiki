@@ -50,17 +50,17 @@ SSGバージョン`6.4`を宣言すると、`dir`で下位項目の一括書き�
 名称検索もアドレスネーミングを解決する様になりますが、展開済みに限ります
 > 実装上、遅延展開`dir`**直下**へ記述できる静的な**子**項目は65535個迄です
 ```posh
-[involve]TEST
+[involve]EX
 [group]Label
 	[subject]<# [.$Idx.], %p #>:split,label
 [/group]
 [/involve]
 
 [subject]階層拡張時に演算:dir,@data = MName::nul:=.data
-	[replace]_@data,TEST->Label
+	[replace]_@data,EX->Label
 [back]
 
-[subject]階層拡張時に反復:dir,TEST->Label,@i++;MName::nul:=.data,0x40000000,0x40000000
+[subject]階層拡張時に反復:dir,EX->Label,@i++;MName::nul:=.data,0x40000000,0x40000000
 	[subject]<# @i, 拡張%u回目 #>:split,label
 [back]
 ```
@@ -81,6 +81,8 @@ SSGロード時における静的展開ゆえ、例外は`[repeat]`中の変換�
 `[scope]`は`[enabled]`と同様に入れ子も可能ですが、`[enabled]`とは逆に  
 内側から外側へ辿られ、未定義の変数はグローバル変数として扱われます  
 外側の同名変数は隠蔽され、スコープ毎に異なる値を保持する事ができます
+> スコープの同一性チェックには属性インスタンスアドレスを用いています  
+遅延展開内で`[scope]`を定義するとSSG解放まで若干メモリリークします
 
 アドレスコーディングからは`@変数名`として参照しますが、特筆すべき点として  
 ダイナミックスコープ、通常変数へのインポート、変数名の衝突が挙げられます
@@ -211,6 +213,27 @@ Microsoft Developer Networkにも[ヒープ：喜びと苦悩](https://msdn.micr
 
 試験的ながら`dir`へコードを記述すると、ディレクトリ展開時に限り評価されるため  
 常に計算させる必要がない場合や段階的に計算させる等には効率的かもしれません
+
+#### 動的展開
+`[repeat]`の変換式とは逆に、`[subject]`等に記述した`{define}`は動的展開されます
+```posh
+[involve]EX
+[group]Label
+	[subject]{digit} == <# [.0.] #>:split,label
+[/group]
+[/involve]
+
+[define digit]1
+[replace]{digit},EX->Label
+
+[define digit]2
+[replace]{digit},EX->Label
+```
+その結果、上記は意図した表示になりません。これは項目が属性を参照で保持しており  
+`[define]`もまた属性であり、同名で定義された`[define]`は既存の属性を上書きします  
+対して属性は基本的に属性へ掛かる物ではなく、属性は他属性への参照を保持しない為  
+`[replace]`など属性へ記述した`{define}`はSSG読み込み時に静的展開で処理されます  
+この違いを吸収するには`[undef]`を使用し、既存の属性参照を上書きしない様にします
 
 ### `[variable]`
 タグ名からは想像しづらいですが、アドレスコーディングの初期化子といった機能です  
