@@ -219,15 +219,15 @@ Microsoft Developer Networkにも[ヒープ：喜びと苦悩](https://msdn.micr
 ```posh
 [involve]EX
 [group]Label
-	[subject]{digit} == <# [.0.] #>:split,label
+	[subject]{offset} == <# [.0.] #>:split,label
 [/group]
 [/involve]
 
-[define digit]1
-[replace]{digit},EX->Label
+[define offset]1
+[replace]{offset},EX->Label
 
-[define digit]2
-[replace]{digit},EX->Label
+[define offset]2
+[replace]{offset},EX->Label
 ```
 その結果、上記は意図した表示になりません。これは項目が属性を参照で保持しており  
 `[define]`もまた属性であり、同名で定義された`[define]`は既存の属性を上書きします  
