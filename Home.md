@@ -90,9 +90,9 @@ SSGロード時における静的展開ゆえ、例外は`[repeat]`中の変換�
 ```posh
 [offset]_@diff
 	[scope]diff=0x00
-		[subject]_,_L &@diff,4,num,?,Sig#%u:string,_[.MName::nul.],1
+		[subject]_,_L&@diff,4,num,?,Sig@%u:string,_[.MName::nul.],1
 		[scope]diff=0x01
-			[subject]_,_L &@diff,4,num,?,Sig#%u:string,_[.MName::nul.],1
+			[subject]_,_L&@diff,4,num,?,Sig@%u:string,_[.MName::nul.],1
 		[/scope]
 	[/scope]
 [/offset]
