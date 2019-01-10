@@ -88,18 +88,17 @@ SSGロード時における静的展開ゆえ、例外は`[repeat]`中の変換�
 アドレスコーディングからは`@変数名`として参照しますが、特筆すべき点として  
 ダイナミックスコープ、通常変数へのインポート、変数名の衝突が挙げられます
 ```posh
-[enabled]@condition
-	[scope]condition=0,offset=0x00
-		[subject]項目0:string,_MName::nul + @offset,1
-		[scope]condition=1,offset=0x01
-			[subject]項目1:string,_MName::nul + @offset,1
+[offset]_@diff
+	[scope]diff=0x00
+		[subject]_,_L &@diff,4,num,?,Sig#%u:string,_[.MName::nul.],1
+		[scope]diff=0x01
+			[subject]_,_L &@diff,4,num,?,Sig#%u:string,_[.MName::nul.],1
 		[/scope]
 	[/scope]
-[/enabled]
+[/offset]
 ```
-上記例では`@condition`への参照がローカルスコープ外に記述されています  
-⇒グローバル変数を参照するかというと、`[enabled]`を評価する項目次第であり  
-項目0では`condition=0`が、項目1では`condition=1`がそれぞれ参照されます  
+上記例だと`@diff`への参照はローカルスコープ外ですが、グローバル固定ではなく  
+`[offset]`を評価する項目次第であり、それぞれ属するスコープの値が参照されます  
 `[define]`を除く属性は項目を対象に適用され、属性参照は項目を元に行われます  
 `[replace]`の`オフセット値`で`[.` `.]`を使用すると無限再帰に陥る理由も同様です  
 `[adjustment]`は基準が`root:dir`固定なので、グローバル変数しか参照できません  
