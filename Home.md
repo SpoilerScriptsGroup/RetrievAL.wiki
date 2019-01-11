@@ -196,7 +196,7 @@ SSGバージョン`6.3`を宣言すると、参照透過性悪化の低減を目
 これは単に`SSCファイル`指定が不要な`[replace]`の糖衣構文です（`6.2`でも使用可能
 ```posh
 [offset]0x01
-	[subject]項目1:string,_[.MName::nul.],1
+	[subject]Sig+<# [.0.] #>:string,_[.MName::nul.],1
 [/offset]
 ```
 と項目の内包表記が可能な以外、実装は同一、多段も制約も同じなので  
