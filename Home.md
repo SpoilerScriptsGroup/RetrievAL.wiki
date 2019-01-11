@@ -90,9 +90,9 @@ SSGロード時における静的展開ゆえ、例外は`[repeat]`中の変換�
 ```posh
 [offset]_@diff
 	[scope]diff=0x00
-		[subject]_,_L&@diff,4,num,?,Sig@%u:string,_[.MName::nul.],1
+		[subject]_,_L&@diff,4,num,?,Sig(%u):string,_[.MName::nul.],1
 		[scope]diff=0x01
-			[subject]_,_L&@diff,4,num,?,Sig@%u:string,_[.MName::nul.],1
+			[subject]_,_L&@diff,4,num,?,Sig(%u):string,_[.MName::nul.],1
 		[/scope]
 	[/scope]
 [/offset]
@@ -196,7 +196,7 @@ SSGバージョン`6.3`を宣言すると、参照透過性悪化の低減を目
 これは単に`SSCファイル`指定が不要な`[replace]`の糖衣構文です（`6.2`でも使用可能
 ```posh
 [offset]0x01
-	[subject]<# [.0.], Sig+%d #>:string,_[.MName::nul.],1
+	[subject]<# [.0.], Sig(%d) #>:string,_[.MName::nul.],1
 [/offset]
 ```
 と項目の内包表記が可能な以外、実装は同一、多段も制約も同じなので  
