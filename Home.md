@@ -60,7 +60,8 @@ SSGバージョン`6.4`を宣言すると、`dir`で下位項目の一括書き�
 [/group]
 [/involve]
 
-[subject]Borland C++:dir,Ex->Copyright,@i++; strlen::(@data = MName::nul:=.data),0x40000000,0x40000000
+[subject]Borland C++:dir,Ex->Copyright,@i++;\
+	strlen::(@data = MName::nul:=.data),0x40000000,0x40000000
 	[subject]<# @i, 展開%u回目 #>:split,label
 [back]
 ```
