@@ -1,7 +1,8 @@
 # TIPs for SpoilerAL ver 6.4
 リポジトリ管理者（≠修正パッチ原作者）によるSSG記述の手引きです  
 執筆時点の実装を説くものであり、仕様を保証するものではありません   
-HowToSSGに則り、`[subject]`を*項目*、`[attribute]`を*属性*と称します
+HowToSSGに則り、`[subject]`を*項目*、`[attribute]`を*属性*と称します  
+サンプル対象＝`[process]<TApplication> *SpoilerAL :SpoilerAL.exe`
 
 ## Troubleshooting
 > アクセスが拒否されました。
@@ -181,7 +182,7 @@ SSGバージョン`6.3`を宣言すると、参照透過性悪化の低減を目
 [/group]
 #include "before.ssl"
 [group]ample
-	[subject]Label:string,0,48
+		[subject]Label:string,0,48
 [/group]
 #include "after.ssl"
 [group]ample
