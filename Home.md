@@ -51,13 +51,17 @@ SSGバージョン`6.4`を宣言すると、`dir`で下位項目の一括書き�
 > 実装上、遅延展開`dir`**直下**へ記述できる静的な**子**項目は65535個迄です
 ```posh
 [involve]Ex
-[group]ample
-	[subject][!F $Val, 0x%p= !]:string,_$Idx,1
+[group]Char
+	[subject][!F @data + $Val, 0x%p= !]:string,_@data + $Idx,1
+[/group]
+[group]Copyright
+	[subject]Copyright　:string,_@data,[!L $Val !]
+	 [repeat]Ex->Char,[!L $Val !]
 [/group]
 [/involve]
 
-[subject]Borland C++:dir,EX->ample,MName::nul:=.data => @data,@data + strlen::@data
-	[subject]Copyright　:string,_@data,48
+[subject]Borland C++:dir,Ex->Copyright,@i++; strlen::(@data = MName::nul:=.data),0x40000000,0x40000000
+	[subject]<# @i, 展開%u回目 #>:split,label
 [back]
 ```
 `dir`版`[repeat]`となるこの機能の肝は、ツリー拡張時に解釈される点です  
