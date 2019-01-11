@@ -164,6 +164,34 @@ SSGバージョン`6.3`を宣言すると、参照透過性悪化の低減を目
 > 起動中に変化し再抽出が必要なリストのみを`nocache`にすると効率的です  
 アドレスかステップサイズが`0`なら何れにしてもキャッシュは行われません
 
+### `[group]`
+既存タグですが、SSGヘッダ`6.3`以降なら重複定義時の扱いが若干変化します  
+`[involve]`の分割定義は同名で従来から可能なものの、同名`[group]`になると  
+同SSL内で再定義された際は上書き、分割定義なら破棄されるという実装でした
+
+それが同SSL内に限り再定義された場合、上書きではなく末尾に付加となります  
+この修正は`[group]`の分割定義を可能にし、記述次第で柔軟性をもたらします
+```posh
+[involve]Ex
+[group]ample
+	[subject]Directory:dir
+[/group]
+#inclue "before.ssl"
+[group]ample
+		[subject]Label:string,0,48
+[/group]
+#inclue "after.ssl"
+[group]ample
+	[back]
+[/group]
+[/involve]
+
+[replace]_MName::nul:=.data,Ex->ample
+```
+上記のように`#include`を挿入すると、分割定義された`[group]`の統合に留まらず  
+`#include`したSSLに同名`[group]`が含まれていれば前後に項目が配置されるという  
+`#include`された側から`[group]`指定の加筆が、リストやチェイン等も含め可能です
+
 ### `[offset]`
 これは単に`SSCファイル`指定が不要な`[replace]`の糖衣構文です（`6.2`でも使用可能
 ```posh
