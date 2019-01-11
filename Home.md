@@ -50,7 +50,7 @@ SSGバージョン`6.4`を宣言すると、`dir`で下位項目の一括書き�
 静的配置の子孫項目は据え置かれますが、遅延展開分は拡張毎に再生成します  
 > 実装上、遅延展開`dir`**直下**へ記述できる静的な**子**項目は65535個迄です
 ```posh
-[involve]Ex
+[involve]EX
 [group]Char
 	[subject][!F @data + $Val, 0x%p= !]:string,_@data + $Idx,1
 [/group]
@@ -60,7 +60,7 @@ SSGバージョン`6.4`を宣言すると、`dir`で下位項目の一括書き�
 [/group]
 [/involve]
 
-[subject]Borland C++:dir,Ex->Copyright,@i++;\
+[subject]Borland C++:dir,EX->Copyright,@i++;\
 	strlen::(@data = MName::nul:=.data),0x40000000,0x40000000
 	[subject]<# @i, 展開%u回目 #>:split,label
 [back]
