@@ -180,11 +180,11 @@ SSGバージョン`6.3`を宣言すると、参照透過性悪化の低減を目
 [group]ample
 	[subject]Directory:dir
 [/group]
-#include "before.ssl"
+#include "EX.insert.ssl"
 [group]ample
 		[subject]Label:string,0,48,null
 [/group]
-#include "after.ssl"
+#include "EX.append.ssl"
 [group]ample
 	[back]
 [/group]
