@@ -55,7 +55,7 @@ SSGバージョン`6.4`を宣言すると、`dir`で下位項目の一括書き�
 	[subject][!F @data + $Val, 0x%p= !]:string,_@data + $Idx,1
 [/group]
 [group]Copyright
-	[subject]Copyright　:string,_@data,[!L $Val !]
+	[subject]Copyright　:string,_@data,[!L $Val !],null
 	 [repeat]Ex->Char,[!L $Val !]
 [/group]
 [/involve]
