@@ -182,7 +182,7 @@ SSGバージョン`6.3`を宣言すると、参照透過性悪化の低減を目
 [/group]
 #include "before.ssl"
 [group]ample
-		[subject]Label:string,0,48
+		[subject]Label:string,0,48,null
 [/group]
 #include "after.ssl"
 [group]ample
