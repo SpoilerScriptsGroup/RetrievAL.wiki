@@ -208,8 +208,8 @@ SSGバージョン`6.3`を宣言すると、参照透過性悪化の低減を目
 [/offset]
 ```
 と項目の内包表記が可能な以外、実装は同一、多段も制約も同じなので  
-`[replace]`先の`[group]`にて`[/offset]`だけ使用しても、1段外れます  
-*※同一の`[offset]`は排除されます、`SSCファイル`部にコメントでも入れ差別化しましょう*
+`[replace]`先の`[group]`にて`[/offset]`だけ使用しても、1段外れます
+> 同一の`[offset]`は排除されます、`SSCファイル`部をコメント代わりに差別化しましょう
 
 
 ## `SSG for SpoilerAL ver 6.2`
@@ -224,14 +224,14 @@ HowToSSGの繰り返しになりますが、SpoilerALまたは対象プロセス
 `HeapAlloc`は *C/C++* における`malloc`や`new`の実装でも使われる一般的な関数ですが  
 一方の`VirtualAllocEx`は最下層に位置し、アクセス保護も指定可能なれど粗粒度です  
 アドレスは粒度単位（e.g.`64KB`）で、`サイズ`がページ単位（e.g.`4KB`）に切り上げられます  
-つまり対象のアドレス空間を`64KB`以上占有し、最低でも`4KB`のメモリが割り当てられます  
-*※もっとも`[allocate]`はアドレスコーディングで参照される時に初めて割当を試みます*  
+つまり対象のアドレス空間を`64KB`以上占有し、最低でも`4KB`のメモリが割り当てられます
+> もっとも`[allocate]`はアドレスコーディングで参照される時に初めて割当を試みます
  
 従って基本的にデータ領域なら`Local`を使い、他の`プロテクト`は適宜設定するべきですが  
 `Local`はヒープ領域で管理情報も含まれ、オーバーランを起こすとヒープ破壊は深刻です  
-十分な初期サイズを指定したり、`realloc`で適切なサイズに設定しながら使用しましょう  
-*※動的スコープ変数への`Memory::`アドレス代入は`realloc`での移動に注意してください*
-> Microsoft Developer Networkにも[ヒープ：喜びと苦悩](https://msdn.microsoft.com/library/ms810466)や[メモリAPI比較](https://docs.microsoft.com/windows/desktop/Memory/comparing-memory-allocation-methods)と記事があります
+十分な初期サイズを指定したり、`realloc`で適切なサイズに設定しながら使用しましょう
+> ※動的スコープ変数への`Memory::`アドレス代入は`realloc`での移動に注意してください  
+Microsoft Developer Networkにも[ヒープ：喜びと苦悩](https://msdn.microsoft.com/library/ms810466)や[メモリAPI比較](https://docs.microsoft.com/windows/desktop/Memory/comparing-memory-allocation-methods)と記事があります
 
 ### `[define]`
 *C/C++* におけるプリプロセッサマクロを模した、引数なしマクロといった機能です  
