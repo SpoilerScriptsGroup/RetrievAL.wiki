@@ -38,7 +38,7 @@ ver|ヘッダ選択の目安
 `[repeat]`の`終了値`も省略可能になり、それは`開始値`を`終了値`に、`開始値`は`0`にします
 > ANSIコードページ以外をフォーマットする場合、`%s`ではなく`%S`を使用してください
 
-以降に挙げる例の対象は`[process]<TApplication> *SpoilerAL :SpoilerAL.exe`です
+以降に挙げる記述例の対象は`[process]<TApplication> *SpoilerAL :SpoilerAL.exe`です
 
 ## `SSG for SpoilerAL ver 6.4`
 SSGバージョン`6.4`を宣言すると、`dir`で下位項目の一括書き換え機能を  
