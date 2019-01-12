@@ -120,7 +120,7 @@ SSGロード時における静的展開ゆえ、例外は`[repeat]`中の変換�
 
 変数名の衝突は`[scope]`が`[adjustment]heap`の流用で実装される事に起因します  
 `[adjustment]heap`は`heap番号`をキーに`開始アドレス`と`終端アドレス`を持つ辞書です  
-即ち32bitキーと32bit×2＝64bitデータを持ちますが、変数名を32bitキーとするに当たり  
+即ち32bitキーと32bit×2＝64bitデータを蓄積できますが、変数名を32bitキーとするに  
 [FNV-1aハッシュ](//docs.microsoft.com/cpp/porting/fix-your-dependencies-on-library-internals#hashseq)を直接採用し、本来は衝突時に行う完全比較を省略してしまいました  
 動的スコープ変数名は[アルゴリズムに因って混同される組み合わせ](//softwareengineering.stackexchange.com/questions/49550/which-hashing-algorithm-is-best-for-uniqueness-and-speed#145633)が稀に存在します
 
