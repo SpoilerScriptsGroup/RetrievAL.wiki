@@ -2,7 +2,6 @@
 リポジトリ管理者（≠修正パッチ原作者）によるSSG記述の手引きです  
 執筆時点の実装を説くものであり、仕様を保証するものではありません   
 HowToSSGに則り、`[subject]`を*項目*、`[attribute]`を*属性*と称します  
-サンプル対象＝`[process]<TApplication> *SpoilerAL :SpoilerAL.exe`
 
 ## Troubleshooting
 > アクセスが拒否されました。
@@ -38,6 +37,8 @@ ver|ヘッダ選択の目安
 その上アドレスネーミングは文字列もエラー時の代替え文字列に続き書式を指定できます  
 `[repeat]`の`終了値`も省略可能になり、それは`開始値`を`終了値`に、`開始値`は`0`にします
 > ANSIコードページ以外をフォーマットする場合、`%s`ではなく`%S`を使用してください
+
+以降に記述される例の対象は`[process]<TApplication> *SpoilerAL :SpoilerAL.exe`です
 
 ## `SSG for SpoilerAL ver 6.4`
 SSGバージョン`6.4`を宣言すると、`dir`で下位項目の一括書き換え機能を  
