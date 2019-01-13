@@ -261,7 +261,7 @@ Microsoft Developer Networkにも[ヒープ：喜びと苦悩](//msdn.microsoft.
 常に最新の値を必要とする訳ではない場合や、段階的に計算する等には妥当でしょう
 
 #### 動的展開
-`[repeat]`の変換式とは逆に、`[subject]`等に記述した`{define}`は動的展開されます
+`[repeat]`の変換式とは逆に、`[subject]`等へ記述した`{define}`は動的展開されます
 ```posh
 [involve]EX
 [group]Label
