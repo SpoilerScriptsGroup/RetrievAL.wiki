@@ -224,8 +224,8 @@ SSGバージョン`6.3`を宣言すると、参照透過性悪化の低減を目
 
 ### `[allocate]`
 HowToSSGの繰り返しになりますが、SpoilerALまたは対象プロセスにメモリを確保します  
-`プロテクト`==`Local`⇒SpoilerALで[`HeapAlloc`](https://msdn.microsoft.com/library/aa366597.aspx)、対象へは
-[`VirtualAllocEx`](https://msdn.microsoft.com/library/aa366890.aspx)を用います  
+`プロテクト`==`Local`⇒SpoilerALで[`HeapAlloc`](//msdn.microsoft.com/library/aa366597.aspx)、対象へは
+[`VirtualAllocEx`](//msdn.microsoft.com/library/aa366890.aspx)を用います  
 `HeapAlloc`は *C/C++* における`malloc`や`new`の実装でも使われる一般的な関数ですが  
 一方の`VirtualAllocEx`は最下層に位置し、アクセス保護も指定可能なれど粗粒度です  
 アドレスは粒度単位（e.g.`64KB`）で、`サイズ`がページ単位（e.g.`4KB`）に切り上げられます  
@@ -236,7 +236,7 @@ HowToSSGの繰り返しになりますが、SpoilerALまたは対象プロセス
 [`Local`はヒープ領域で管理情報も含まれ、オーバーランを起こすとヒープ破壊は深刻です](//www.atmarkit.co.jp/ait/articles/1408/28/news010.html)  
 十分な初期サイズを指定したり、`realloc`で適切なサイズに設定しながら使用しましょう
 > ※動的スコープ変数への`Memory::`アドレス代入は`realloc`での移動に注意してください  
-Microsoft Developer Networkにも[ヒープ：喜びと苦悩](https://msdn.microsoft.com/library/ms810466)や[メモリAPI比較](https://docs.microsoft.com/windows/desktop/Memory/comparing-memory-allocation-methods)と記事があります
+Microsoft Developer Networkにも[ヒープ：喜びと苦悩](//msdn.microsoft.com/library/ms810466)や[メモリAPI比較](//docs.microsoft.com/windows/desktop/Memory/comparing-memory-allocation-methods)と記事があります
 
 ### `[define]`
 *C/C++* におけるプリプロセッサマクロを模した、引数なしマクロといった機能です  
