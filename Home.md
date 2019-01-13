@@ -224,8 +224,8 @@ SSGバージョン`6.3`を宣言すると、参照透過性悪化の低減を目
 
 ### `[allocate]`
 HowToSSGの繰り返しになりますが、SpoilerALまたは対象プロセスにメモリを確保します  
-`プロテクト`==`Local`⇒SpoilerALで[`HeapAlloc`](//msdn.microsoft.com/library/aa366597.aspx)、対象へは
-[`VirtualAllocEx`](//msdn.microsoft.com/library/aa366890.aspx)を用います  
+`プロテクト`==`Local`⇒SpoilerALで[`HeapAlloc`](//msdn.microsoft.com/library/aa366597)、対象へは
+[`VirtualAllocEx`](//msdn.microsoft.com/library/aa366890)を用います  
 `HeapAlloc`は *C/C++* における`malloc`や`new`の実装でも使われる一般的な関数ですが  
 一方の`VirtualAllocEx`は最下層に位置し、アクセス保護も指定可能なれど粗粒度です  
 アドレスは粒度単位（e.g.`64KB`）で、`サイズ`がページ単位（e.g.`4KB`）に切り上げられます  
