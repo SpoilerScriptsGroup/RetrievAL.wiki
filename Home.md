@@ -233,7 +233,7 @@ HowToSSGの繰り返しになりますが、SpoilerALまたは対象プロセス
 > もっとも`[allocate]`はアドレスコーディングで参照される時に初めて割当を試みます
  
 従って基本的にデータ領域なら`Local`を使い、他の`プロテクト`は適宜設定するべきですが  
-`Local`はヒープ領域で管理情報も含まれ、オーバーランを起こすとヒープ破壊は深刻です  
+[`Local`はヒープ領域で管理情報も含まれ、オーバーランを起こすとヒープ破壊は深刻です](www.atmarkit.co.jp/ait/articles/1408/28/news010.html)  
 十分な初期サイズを指定したり、`realloc`で適切なサイズに設定しながら使用しましょう
 > ※動的スコープ変数への`Memory::`アドレス代入は`realloc`での移動に注意してください  
 Microsoft Developer Networkにも[ヒープ：喜びと苦悩](https://msdn.microsoft.com/library/ms810466)や[メモリAPI比較](https://docs.microsoft.com/windows/desktop/Memory/comparing-memory-allocation-methods)と記事があります
