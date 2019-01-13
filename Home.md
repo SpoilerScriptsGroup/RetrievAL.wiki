@@ -95,7 +95,7 @@ SSGロード時における静的展開ゆえ、例外は`[repeat]`中の変換�
 アドレスコーディングからは`@変数名`として参照しますが、特筆すべき点として  
 ダイナミックスコープ、通常変数へのインポート、変数名の衝突が挙げられます
 ```posh
-[offset]_MName::nul + @diff, これも**version : 6.3**以降の新構文
+[offset]_MName::nul + @diff,これも「version : 6.3」以降の新構文
 	[scope]diff=0x00
 		[subject]_,_L&@diff,4,num,?,Sig(%u):string,0,1
 		[scope]diff=0x01
