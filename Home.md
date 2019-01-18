@@ -5,7 +5,7 @@ HowToSSGに則り、`[subject]`を*項目*、`[attribute]`を*属性*と称し�
 
 ## Troubleshooting
 ※一部のセキュリティソフトでマルウェアとして検出されるのは仕様です  
-特にBitDefender系で酷く、Razy・Graftor・Jaikの各亜種と判定されますが  
+特にBitDefender系は酷く、Razy・Graftor・Jaikの各亜種と判定されますが  
 概ねアプリケーション動作と関係ない部分に反応しており対処が困難です  
 修正パッチを除外するか、誤検出報告を行う、乗り換え等をお奨めします  
 SpoilerALの機能を踏まえれば検出が難しい悪意あるSSGに警戒して下さい
