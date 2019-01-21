@@ -204,8 +204,8 @@ SSGバージョン`6.3`を宣言すると、参照透過性悪化の低減を目
 #include "Ex.replace.ssl"
 [/involve]
 
-[replace]_MName::nul:=.data,Ex->Alias_can_be_assigned_by_commas
 [replace]_MName::nul:=.data,Ex->ample
+[replace]_MName::nul:=.data,Ex->Alias_can_be_assigned_by_commas
 ```
 上記のように`#include`を併用すると、分割定義された`[group]`の統合に留まらず  
 `#include`したSSLに同名`[group]`が含まれていれば前後に項目が配置されるという  
