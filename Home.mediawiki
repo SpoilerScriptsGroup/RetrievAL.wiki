@@ -187,9 +187,9 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 |-
 |<code>13</code>||copy    ||絶対  ||4byte以下⇒<code>[io_fep]</code>適用後||4byte以下⇒<code>[io_fep]</code>適用前
 |-
-|<code>14</code>||f_calc  ||絶対  ||<code>[io_fep]</code>適用後の<code>double''</code>||<code>[io_fep]</code>適用前の<code>double''</code>
+|<code>14</code>||f_calc  ||絶対  ||<code>[io_fep]</code>適用後の<code>double*</code>||<code>[io_fep]</code>適用前の<code>double*</code>
 |-
-|<code>15</code>||bf_calc ||相対※||<code>[io_fep]</code>適用後の<code>double''</code>||<code>[io_fep]</code>適用前の<code>double''</code>
+|<code>15</code>||bf_calc ||相対※||<code>[io_fep]</code>適用後の<code>double*</code>||<code>[io_fep]</code>適用前の<code>double*</code>
 |}
 
 <blockquote>※一括系とダブル系は項目アドレスの計算が特殊でコーディングによって<br/>
