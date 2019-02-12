@@ -1,0 +1,433 @@
+= TIPs for SpoilerAL ver 6.4 =
+リポジトリ管理者（≠修正パッチ原作者）が記すSSG作成の手引きです<br/>
+リポジトリ管理者による添加の意図や、既存機能の振る舞いを中心に<br/>
+執筆時点の実装を説くものであり、仕様を保証するものではありません<br/>
+HowToSSGに則り、<code>[subject]</code>を''項目''、<code>[attribute]</code>を''属性''と称します
+
+
+== Troubleshooting ==
+※一部のセキュリティソフトでマルウェアとして検出されるのは仕様です<br/>
+特にBitDefender系は酷く、Razy・Graftor・Jaikの各亜種と判定されますが<br/>
+概ねアプリケーション動作と関係ない部分に反応しており対処が困難です<br/>
+修正パッチを除外するか、誤検出報告を行う、乗り換え等をお奨めします<br/>
+SpoilerAL自体がリスクウェアですから悪意あるSSGにこそ警戒して下さい
+
+<blockquote>アクセスが拒否されました。</blockquote>
+* SpoilerALを管理者として実行してください<br/>'''ユーザーアカウント制御（UAC）は無効にせず、暗転しないも選ばないでください'''<br/>''パフォーマンス上の問題がある場合はやむを得ませんが、デスクトップが保護されません''
+
+<blockquote>パラメーターが間違っています。</blockquote>
+* 対象のプロセスが起動していないか、プロセス指定に不備があります
+
+<blockquote>無効なアドレスにアクセスしようとしています。</blockquote>
+* 製品バージョンが異なるか、環境依存となるアドレスが指定されています
+
+<blockquote>この操作を完了するのに十分な記憶域がありません。</blockquote>
+* <code>[repeat]</code>で<code>終了値</code>が省略されており、お使いのパッチが旧式版と思われます
+
+<blockquote>Failed to HeapValidate.</blockquote>
+* SSGを閉じる際、SpoilerALがクラッシュしSSGデバッグモードで斯様に表示されるならば<br/><code>[allocate]</code>でローカルに確保されたメモリ上へバッファオーバーランが発生しています<br/>本体の不具合ではありません。十分なメモリサイズを指定する等SSGを修正してください
+
+
+== What's new in SpoilerAL version 6.4? ==
+来歴は[//github.com/sceawung/source/blob/develop/README.md README]をご覧頂くとして、'''version : 6.3'''から動的スコープ変数が導入されました<br/>
+これによりSSG<code>6.2</code>以降でグローバル変数、<code>6.4</code>以降でローカル変数もサポートされます<br/>
+SSGヘッダ<code>6.3</code>以降は動的スコープ変数に備え、'''後述の破壊的な挙動修正も適用します'''<br/>
+修正'''version : 6.4'''以降は多段適用式（<code>replace</code>, <code>enabled</code>, <code>scope</code>）を定義順に参照します
+<blockquote>6.2以前は属性アドレス順≒アロケータ依存、6.3はソートが不完全…6.4で保証されます</blockquote>
+
+{|
+!ver!!ヘッダ選択の目安
+|-
+|<code>6.2</code>||パーサの修正を筆頭に追加機能を使用する場合
+|-
+|<code>6.3</code>||上記＋互換性を捨てても正規化を追求する場合
+|-
+|<code>6.4</code>||上記＋試験的な機能も含め全て有効化する場合
+|}
+
+またマイナー要素として<code>menu.ini</code>の<code>[File]</code>を省略した行はSSGを開くコマンドになる他<br/>
+表示メニューから現在値の描写を設定でき、SSG<code>6.2</code>以降ではアドレス演算子も追加され<br/>
+その上アドレスネーミングは文字列もエラー時の代替え文字列に続き書式を指定できます<br/>
+<code>[repeat]</code>の<code>終了値</code>も省略可能になり、それは<code>開始値</code>を<code>終了値</code>に、<code>開始値</code>は<code>0</code>にします
+<blockquote>ANSIコードページ以外をフォーマットする場合、<code>%s</code>ではなく<code>%S</code>を使用してください</blockquote>
+以降に挙げる記述例の対象は<code>[process]<TApplication> *SpoilerAL :SpoilerAL.exe</code>です
+
+
+== <code>SSG for SpoilerAL ver 6.4</code> ==
+SSGバージョン<code>6.4</code>を宣言すると、<code>dir</code>で下位項目の一括書き換え機能を<br/>
+分割項目を無視して有効化できる他、試験的にパラメータが拡張されます<br/>
+属性管理も切換、メモリは微増しますが遅延展開毎の肥大化を低減します
+<blockquote>動的スコープ変数は<code>6.2</code>から使えますが、修正パッチ'''version : 6.4'''未満では<br/>
+スコープ選択が不完全なのでローカルスコープ使用の際は<code>6.4</code>を推奨します</blockquote>
+
+<code>dir</code>に<code>,</code>を続け記述したコードはイベントハンドラとして''拡張時に限り評価''され<br/>
+<code>[repeat]</code>引数を記述すると、''ツリー拡張直前''に属性を引き継ぎ'''遅延展開'''します<br/>
+この引数もアドレスコーディングとして評価され、子孫項目が動的生成されます<br/>
+静的配置の子孫項目は据え置きですが、遅延展開分は拡張毎に再生成します
+<blockquote><code>[repeat]</code>引数パース中に所謂ヌルポ等が発生すると展開は中止されます<br/>
+実装上、遅延展開<code>dir</code>'''直下'''へ記述できる静的な'''子'''項目は65535個迄です</blockquote>
+
+```posh
+[involve]EX
+[group]Char
+	[subject][!F @data + $Val, 0x%p= !]:string,_@data + $Idx,1
+[/group]
+[group]Copyright
+	[subject]Copyright　:string,_@data,[!L $Val !],null
+	 [repeat]Ex->Char,[!L $Val !]
+[/group]
+[/involve]
+
+[subject]Borland C++:dir,EX->Copyright,@i++;\
+	strlen::(@data = MName::nul:=.data),0x40000000,0x40000000
+	[subject]<# @i, 展開%u回目 #>:split,label
+[back]
+```
+
+<code>dir</code>版<code>[repeat]</code>となるこの機能の肝は、ツリー拡張時に解釈される点です<br/>
+プロセス設定後であるため、開始値・終了値・増加値を動的に指定できる上<br/>
+SSRファイル中の変換式<code>[!</code> <code>!]</code>においてもポインタ演算子が使用可能になり<br/>
+変換後にSSGとして再解析される仕様から、項目の種類さえ自在になります<br/>
+遅延生成によって展開速度が分散され、循環参照など対応の幅も広がります
+<blockquote>遅延展開内では通常の<code>[repeat]</code>も変換式にポインタ演算子を使用可能<br/>
+変換式は展開時間とメモリを消費し、対の<code>$Idx</code>は計算時間が微増します<br/>
+頻度次第では<code>[repeat]</code>と<code>[enabled]</code>も併用し開閉作業を減らしましょう</blockquote>
+
+=== <code>[scope]</code> ===
+ローカルスコープ属性です。動的スコープ変数名を<code>,</code>で区切って定義します<br/>
+変数名に<code>=</code>を続け初期'''定数'''も記述でき（''式は不可''）、<code>;</code>以降は備考扱いです<br/>
+SSGロード時における静的展開ゆえ、例外は<code>[repeat]</code>中の変換式だけです<br/>
+<code>{define}</code>も解決はされるものの置換後が定数リテラルでなければ不正です<br/>
+<code>;</code>以降が空文字列か数値ならIDとして解釈され、<code>0</code>=グローバルになります
+<blockquote>スコープIDが未定義なら同一性検証は属性インスタンスアドレスを用います<br/>
+遅延展開毎に然様な定義が行われるとSSGを閉じるまでメモリリークします</blockquote>
+
+<code>[scope]</code>は<code>[enabled]</code>と同様に入れ子も可能ですが、<code>[enabled]</code>とは逆に<br/>
+内側から外側へ辿られ、未定義の変数はグローバル変数として扱われます<br/>
+外側の同名変数は隠蔽され、スコープ毎に異なる値を保持する事も可能です
+
+アドレスコーディングからは<code>@変数名</code>として参照しますが、特筆すべき点として<br/>
+ダイナミックスコープ、通常変数へのインポート、変数名の衝突が挙げられます
+
+```posh
+[offset]_MName::nul + @diff,これも「version : 6.3」以降の新構文
+	[scope]diff=0x00
+		[subject]_,_L&@diff,4,num,?,Sig(%u):string,0,1
+		[scope]diff=0x01
+			[subject]_,_L&@diff,4,num,?,Sig(%u):string,0,1
+		[/scope]
+	[/scope]
+[/offset]
+```
+
+上記例だとローカルスコープ外で@diffを参照しますが、グローバル固定にはならず<br/>
+<code>[offset]</code>を評価する項目次第であり、属するスコープの値がそれぞれ参照されます<br/>
+<code>[define]</code>を除く属性は項目を対象に適用され、属性参照は項目を元に行われます<br/>
+<code>[replace]</code>の<code>オフセット値</code>で<code>[.</code> <code>.]</code>を使用すると無限再帰に陥る理由も同様です<br/>
+<code>[adjustment]</code>は基準が<code>root:dir</code>固定なので、グローバル変数しか参照できません<br/>
+またトップレベルスコープで<code>[/scope]</code>を記述すると、以降のスコープが消滅します
+
+動的スコープ変数の参照方法は前述した通りですが、これは<code>$@変数名</code>と同じ意味で<br/>
+6.2以降のアドレスコーディングパーサは<code>$</code>を無視します。6.3でこれが拡張されると<br/>
+未代入の通常変数が参照され変数名が<code>@</code>で始まる場合、項目のスコープを辿り<br/>
+同名の動的スコープ変数の値が、同名の通常変数の初期値としてインポートされ<br/>
+評価を抜ける際、その成否に関わらず通常変数の現在値が参照元へ書き戻されます<br/>
+これにより同コード中の参照が簡略化され、評価完了を示す番兵にも活用できます
+<blockquote>スコープ変数のアドレス取得は、コード末尾か<code>return</code>時のみ参照元を返します</blockquote>
+
+変数名の衝突は<code>[scope]</code>が<code>[adjustment]heap</code>の流用で実装される事に起因します<br/>
+<code>[adjustment]heap</code>は<code>heap番号</code>をキーに<code>開始アドレス</code>と<code>終端アドレス</code>を持つ辞書です<br/>
+即ち32bitキーと32bit×2＝64bitデータを蓄積できますが、変数名を32bitキーとするに<br/>
+[//docs.microsoft.com/cpp/porting/fix-your-dependencies-on-library-internals#hashseq FNV-1aハッシュ]を直接採用し、本来は衝突時に行う完全比較を省略してしまいました<br/>
+動的スコープ変数名は[//softwareengineering.stackexchange.com/questions/49550/which-hashing-algorithm-is-best-for-uniqueness-and-speed#145633 アルゴリズムに因って混同される組み合わせ]が稀に存在します
+
+
+== <code>SSG for SpoilerAL ver 6.3</code> ==
+SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の低減を目的として<br/>
+主に<code>[funnel]</code>属性の処理が修正され、ファンネルファイル適用時の<br/>
+<code>[enabled]</code>再評価を抑制し、HowToSSGとの整合性を担保します
+<blockquote>項目が数値の書き込みを行うとき、'''付随して'''書き込み処理を行わせる</blockquote>
+
+順序も修正され、<code>条件式</code>→<code>書き込むアドレス</code>と記述通りの評価になります
+<blockquote>従来は<code>書き込むアドレス</code>==<code>0</code>⇒<code>条件式</code>ごと丸々スルーされていました<br/>
+<code>6.2</code>以前で書き込まず抜ける節は<code>書き込むアドレス</code>を<code>-1</code>等とします</blockquote>
+
+この修正は項目で有効条件が無効になる書き込みを行おうとした場合に<br/>
+書き込みが成功したとしても<code>[funnel]</code>が付随しない問題を解消しつつ<br/>
+意図した条件に合致させ、アドレス計算の失敗時に通知させる為です
+
+最初に記述され<code>$Val</code>を唯一参照できる条件式から評価を行う事で <br/>
+スコープ変数などへの代入・参照順序を明確化する狙いもあります<br/>
+また<code>$Val</code>はSSGヘッダ<code>6.2</code>以前と<code>6.3</code>以降で些か値が異なります
+
+{|
+!$Type!!項目!!$Addr!!<code>6.2</code>以前の<code>$Val</code>!!<code>6.3</code>以降の<code>$Val</code>
+|-
+|<code> 2</code>||calc    ||絶対  ||<code>[io_fep]</code>適用後の値||<code>[io_fep]</code>適用前の値
+|-
+|<code> 3</code>||toggle  ||絶対  ||チェック状態||〃
+|-
+|<code> 4</code>||list    ||絶対  ||<code>[io_fep]</code>適用後の値||<code>[io_fep]</code>適用前の値
+|-
+|<code> 5</code>||string  ||絶対  ||最下位4バイト||文字バイト数
+|-
+|<code> 6</code>||bitlist ||絶対  ||<code>[io_fep]</code>適用後の値||<code>[io_fep]</code>適用前の値
+|-
+|<code> 7</code>||b_toggle||相対※||チェック状態||〃
+|-
+|<code> 8</code>||b_calc  ||相対※||<code>[io_fep]</code>適用後の値||<code>[io_fep]</code>適用前の値
+|-
+|<code> 9</code>||b_list  ||相対※||<code>[io_fep]</code>適用後の値||<code>[io_fep]</code>適用前の値
+|-
+|<code>10</code>||d_list  ||相対※||選択された行番号 (0 based)||〃
+|-
+|<code>11</code>||trace   ||未定義||常に<code>1</code>||〃
+|-
+|<code>12</code>||d_toggle||相対※||ビットベクタの先頭アドレス||〃
+|-
+|<code>13</code>||copy    ||絶対  ||4byte以下⇒<code>[io_fep]</code>適用後||4byte以下⇒<code>[io_fep]</code>適用前
+|-
+|<code>14</code>||f_calc  ||絶対  ||<code>[io_fep]</code>適用後の<code>double''</code>||<code>[io_fep]</code>適用前の<code>double''</code>
+|-
+|<code>15</code>||bf_calc ||相対※||<code>[io_fep]</code>適用後の<code>double''</code>||<code>[io_fep]</code>適用前の<code>double''</code>
+|}
+
+<blockquote>※一括系とダブル系は項目アドレスの計算が特殊でコーディングによって<br/>
+明示的にオフセットが加算されると絶対になる他、<code>real</code>ならば未定義です<br/>
+表の<code>$Val</code>は<code>[io_fep]</code>適用時の物で、アドレスとなる場合はローカルです</blockquote>
+
+更に名称検索がアドレスネーミングを解決して行われます（ガイド出力なし）<br/>
+ヒープリストのソートは廃止され、<code>HNumber::</code>もOSの列挙順序を尊重します<br/>
+加えてリスト抽出オプションを<code>nocache</code>にせずとも引数パースが有効化され<br/>
+キャッシュリストも可変長にしつつ、2回目以降の冗長な抽出を省略できます
+<blockquote>起動中に変化し再抽出が必要なリストのみを<code>nocache</code>にすると効率的です<br/>
+アドレスかステップサイズが<code>0</code>なら何れにしてもキャッシュは働きません<br/>
+※キャッシュの一意性担保はエラー時の代替え文字列による差別化が有効</blockquote>
+
+=== <code>[group]</code> ===
+既存タグですが、SSGヘッダ<code>6.3</code>以降だと重複定義時の扱いを若干変更します<br/>
+同名<code>[involve]</code>の多重定義は従来から可能なものの、既存<code>[group]</code>の扱いは<br/>
+同SSL内で再定義されたら上書き、多重定義時は破棄されるという実装でした
+<blockquote><code>[involve]</code>はファイル名と同様case-insensitive、<code>[group]</code>はcase-sensitive</blockquote>
+
+それを多重定義時も上書きにし、<code>6.3</code>で再定義された際は末尾へ追加します<br/>
+この修正で<code>[group]</code>の分割定義が可能となり、更なる柔軟性も期待できます
+
+```posh
+[involve]Ex
+[group]ample
+	[subject]Directory:dir
+[/group]
+#include "Ex.insert.ssl"
+[group]ample,Alias_can_be_assigned_by_commas
+		[subject]Label:string,0,48,null
+[/group]
+#include "Ex.append.ssl"
+[group]ample
+	[back]
+[/group]
+[/involve]
+
+[involve]Ex
+#include "Ex.replace.ssl"
+[/involve]
+
+[replace]_MName::nul:=.data,Ex->ample
+[replace]_MName::nul:=.data,Ex->Alias_can_be_assigned_by_commas
+```
+
+上記のように<code>#include</code>を併用すると、分割定義された<code>[group]</code>の統合に留まらず<br/>
+<code>#include</code>したSSLに同名<code>[group]</code>が含まれていれば前後に項目が配置されるという<br/>
+<code>#include</code>された側から<code>[group]</code>指定の加筆が、リストやチェイン等も含め可能です
+
+=== <code>[offset]</code> ===
+これは単に<code>SSCファイル</code>指定が不要な<code>[replace]</code>の糖衣構文です（<code>6.2</code>でも使用可能
+
+```posh
+[offset]0x01
+	[subject]<# [.0.], Sig(%d) #>:string,_[.MName::nul.],1
+[/offset]
+```
+
+と項目の内包表記が可能な以外、実装は同一、多段も制約も同じなので<br/>
+<code>[replace]</code>先の<code>[group]</code>にて<code>[/offset]</code>だけ使用しても、1段外れます
+<blockquote>同一の<code>[offset]</code>は排除されます、<code>SSCファイル</code>部をコメント代わりに差別化しましょう</blockquote>
+
+=== <code>$Rel</code> ===
+<code>2019.02.12</code>より、<code>6.3</code>以上で反復オフセットたる<code>$Rel</code>変数が正規化されます<br/>
+バイト列オフセットになり、<code>''[ 4 :: FF $1 $Rel $$ '']</code>等の複合バイト列では<br/>
+<code>6.2</code>なら<code>0</code>→<code>2</code>と変化しますが、<code>6.3</code>以上は<code>1</code>→<code>3</code>となります（<code>FF</code>を加味）<br/>
+これにより反復命令外でも、バイト列の累積オフセットを取得可能となります
+<blockquote>ただし条件付き命令や絶対ジャンプ命令、ネストは現状考慮されていません<br/>
+また<code>終了アドレス-ONのバイト列</code>も反復と共通処理になり<code>$Rel</code>を参照できます</blockquote>
+
+
+== <code>SSG for SpoilerAL ver 6.2</code> ==
+動的スコープ変数が登場しようとも、従来の構文が遺物となる訳ではありません<br/>
+実装により役割は異なりますし、導入に伴い新たな光明を得るタグもあるでしょう<br/>
+この節では修正パッチの実装を踏まえ、既存タグとの関連性を鑑みましょう
+
+=== <code>$8</code> <code>$$</code> ===
+<code>2019.02.12</code>以降、置き換え型バイト列が拡張され<code>0</code>～<code>8</code>バイトに対応します<br/>
+<code>$0</code> <code>$$</code>はバイト列を生成しませんが、パーサによる演算処理は実行されます<br/>
+64bit演算には<code>Cast64::</code>を、浮動小数点数には<code>parse_real;</code>を使用します
+<blockquote>実数モードでは全オペラントを<code>double</code>として扱う事に注意してください<br/>
+<code>Cast32::</code>も<code>(float)</code>キャスト相当に成りますが、直接は扱えません<br/>
+<code>float</code>のバイト列化を想定した機能で、<code>Cast64::</code>すると復元します<br/>
+※精度は失われ、分母を2の累乗にできない小数は誤差が生じます<br/>
+正規数は<code>(1 << 仮数幅 | 仮数) '' 2 ''* (指数-バイアス-仮数幅)</code></blockquote>
+
+=== <code>[format]</code> ===
+“現在値もツリーに表示する”を制御する<code>2019.01.26</code>以降で新設された属性です<br/>
+<code>[format]</code><code>対象ビットフラグ</code>,<code>現在値書式</code>,<code>項目名書式</code>という多段も可能な構文です<br/>
+<code>現在値書式</code>が<code>_</code>なら現在値取得自体を行わず、<code>項目名書式</code>は主に桁揃え用です<br/>
+<code>対象ビットフラグ</code>にはコーディングパーサが働き、指定する項目定数は次の通りです
+
+{|
+!ビット定数!!現在値!!既定!!適用される項目
+|-
+|<code>UNKNOWN</code>||void  ||&nbsp;           ||trace, copy
+|-
+|<code>LONG   </code>||long  ||<code>[%d]</code>||calc, b_calc
+|-
+|<code>INDEX  </code>||char* ||<code>[%s]</code>||list, b_list, d_list
+|-
+|<code>BOOL   </code>||char* ||<code>[%s]</code>||toggle, b_toggle
+|-
+|<code>STRING </code>||char* ||<code>[%s]</code>||string
+|-
+|<code>VECTOR </code>||char* ||<code>[%s]</code>||bitlist, d_toggle
+|-
+|<code>DOUBLE </code>||double||<code>[%f]</code>||f_calc, bf_calc
+|-
+|<code>ANY    </code>||?     ||&nbsp;           ||上記全て
+|-
+|<code>DIR    </code>||void  ||&nbsp;           ||dir
+|-
+|<code>ALT    </code>||?     ||&nbsp;           ||現在値を前に配置
+|}
+
+=== <code>else</code>節 ===
+<code>if</code>文の条件不成立時に実行されるブロックですが、修正パッチ<code>2019.01.18</code>以降は<br/>
+試験的な<code>for-else</code>文が正規化され、<code>for</code>以外のループにも<code>else</code>節を定義できます<br/>
+これは[//docs.python.org/ja/3/reference/compound_stmts.html#the-while-statement Pythonの文法]を取り入れたもので、ループ条件が偽となった時に実行されます<br/>
+つまりループが<code>break</code>されずに終了した時、1度だけ実行されるブロックとなります
+<blockquote>ループをブロックとして括弧で囲まない場合、<code>if</code>文との隣接に注意してください<br/>
+ステートメントブロックの括弧に<code>;</code>は不要ですが、<code>do-while</code>の末尾には必須です</blockquote>
+
+=== <code>[allocate]</code> ===
+HowToSSGの繰り返しになりますが、SpoilerALまたは対象プロセスにメモリを確保します<br/>
+<code>プロテクト</code>==<code>Local</code>⇒SpoilerALで[//msdn.microsoft.com/library/aa366597 <code>HeapAlloc</code>]、対象へは
+[//msdn.microsoft.com/library/aa366890 <code>VirtualAllocEx</code>]を用います<br/>
+<code>HeapAlloc</code>は ''C/C++'' における<code>malloc</code>や<code>new</code>の実装でも使われる一般的な関数ですが<br/>
+一方の<code>VirtualAllocEx</code>は最下層に位置し、アクセス保護も指定可能なれど粗粒度です<br/>
+アドレスは粒度境界（e.g.<code>64KB</code>）で、<code>サイズ</code>がページ単位（e.g.<code>4KB</code>）に切り上げられます<br/>
+つまり対象のアドレス空間を<code>64KB</code>以上占有し、最低でも<code>4KB</code>のメモリが割り当てられます
+<blockquote>もっとも<code>[allocate]</code>はアドレスコーディングで参照される時に初めて割当を試みます</blockquote>
+
+従って基本的にデータ領域なら<code>Local</code>を使い、他の<code>プロテクト</code>は適宜設定するべきですが<br/>
+[//www.atmarkit.co.jp/ait/articles/1408/28/news010.html <code>Local</code>はヒープ領域で管理情報も含まれ、オーバーランを起こすとヒープ破壊は深刻です]<br/>
+十分な初期サイズを指定したり、<code>realloc</code>で適切なサイズに設定しながら使用しましょう
+<blockquote>※動的スコープ変数への<code>Memory::</code>アドレス代入は<code>realloc</code>での移動に注意してください<br/>
+Microsoft Developer Networkにも[//msdn.microsoft.com/library/ms810466 ヒープ：喜びと苦悩]や[//docs.microsoft.com/windows/desktop/Memory/comparing-memory-allocation-methods メモリAPI比較]と記事があります</blockquote>
+
+=== <code>[define]</code> ===
+''C/C++'' におけるプリプロセッサマクロを模した、引数なしマクロといった機能です<br/>
+''単純なテキスト置換'' なので、アドレスコーディングに限らず様々な活用法があります<br/>
+大別すると属性へは静的置換、項目のアドレスコーディングなどは動的置換になります
+
+```posh
+[allocate]0,4,Local
+[define gVar][:Memory::0:L]
+```
+
+上記の様に<code>[allocate]</code>やポインタ変換演算子と組み合わせ、間接代入を使う事で<br/>
+グローバル変数も模せましたが、ログがパース前に置換されたコードになりますし<br/>
+こういったパターンに限っては動的スコープ変数の領分たり得るでしょう<br/>
+アドレス演算子で動的スコープ変数のアドレスを取得して項目アドレスとすれば<br/>
+ユーザー入力を直接設定できますし、細々とした<code>[allocate]</code>は不要になります
+
+但し<code>{define}</code>でコードを丸々挿入するのに比べ、動的スコープ変数は真に変数なので<br/>
+動的値が必要な場合、いつどこで計算して代入しておくのか考慮しなければなりません<br/>
+<code>[enabled]</code>は常に項目アクセスより先行しますが、ネストしている場合は短絡評価です<br/>
+アドレスネーミングには介入しませんし、それ自体も非表示の項目では評価されません
+
+試験的ながら<code>dir</code>へコードを記述すると、ディレクトリ拡張時に限り評価されるため<br/>
+常に最新の値を必要とする訳ではない場合や、段階的に計算する等には妥当でしょう
+
+==== 動的展開 ====
+<code>[repeat]</code>の変換式とは逆に、<code>[subject]</code>等へ記述した<code>{define}</code>は動的展開されます
+
+```posh
+[involve]EX
+[group]Label
+	[subject]{offset} == <# [.0.] #>:split,label
+[/group]
+[/involve]
+
+[define offset]1
+[replace]{offset},EX->Label
+
+[define offset]2
+[replace]{offset},EX->Label
+```
+
+その結果、上記は意図した表示になりません。これは項目が属性を参照で保持しており<br/>
+<code>[define]</code>もまた属性であり、同名で定義された<code>[define]</code>は既存の属性を上書きします<br/>
+対して属性は基本的に属性へ掛かる物ではなく、属性は他属性への参照を保持しない為<br/>
+<code>[replace]</code>など属性へ記述した<code>{define}</code>はSSG読み込み時に静的展開で処理されます<br/>
+この違いを吸収するには<code>[undef]</code>を使用し、既存の属性参照を上書きしない様にします<br/>
+あるいはこの仕様を逆手に遅延展開内で再定義すると<code>{define}</code>の動的更新も可能です
+
+=== <code>[variable]</code> ===
+タグ名が実装を表しませんが、アドレスコーディングへプロローグを設定する属性です<br/>
+付随する<code>[expr]</code>は属性を生成せず、既存の<code>[variable]</code>を加筆するタグとなっています<br/>
+置き換え型バイト列を含め、属性下のアドレスコーディング全てに前置される仕様から<br/>
+<code>[define]</code>に代替されましたが、<code>if</code>文で限定する等の道は残っているかもしれません
+
+
+== 残りの端々 ==
+
+=== 最大文字数はヌル終端文字を含めるのか ===
+末尾に付加するバイト列と同様含めませんが、version : 6.4未満ではリスト抽出のみ必要です<br/>
+文字数のチェック時も加味しません。書式指定する際は最終文字数以上に設定してください
+
+=== ダブルトグル及びビットリストの罠 ===
+これら既定だとツリーに黄色で表示される項目は、選択した行のみを書き換えるのではなく<br/>
+全行をチェック状態に応じ処理するので、'''項目を開いたより後のメモリ変容は破棄されます'''<br/>
+この6.1以前からの仕様により、ダブルトグルでは'''領域が重なると後続に上書きされます'''
+<blockquote>HowToSSGの処理リスト.LSTにおける3行目は4行目にオーバーライドされます</blockquote>
+
+=== ファンネルファイルの評価方式 ===
+SSGヘッダ<code>6.2</code>以前では、項目に<code>[enabled]</code>が掛かっていれば再評価され<br/>
+また<code>条件式</code>よりも後に記述される<code>書き込むアドレス</code>が先に評価されます<br/>
+'''その結果が<code>0</code>であると<code>条件式</code>の評価も<code>バイト列</code>の評価もスキップされます'''
+
+=== 明文化されていない文字バイト列 ===
+6.1以前から<code>s文字列</code>というバイト列書式がANSIコード限定で存在します<br/>
+特殊な16進表記にも対応する様ですが、命令とは組み合わせられず<br/>
+使用例も見られないため、修正パッチでのサポートは限定的です
+
+=== リスト抽出テクニック ===
+<code>nocache</code>及び<code>6.3</code>以降のリスト抽出は<code>1行の最大文字数</code>/<code>行数</code>/<code>ステップサイズ</code>にも式が書けます<br/>
+<code>[allocate]</code>したメモリにアドレス部で制御文、組み込み関数、間接書込などを使い構築すれば<br/>
+従来の固定長&一定公差を脱却できます。アドレス変数<code>$List</code>も使え、除算は括弧内で行います
+<blockquote>実はアドレスネーミングと同じく必要な接頭辞は<code>_</code>だけで、<code>mem</code>のくだりは検証されません</blockquote>
+
+=== 項目名の取得プロシージャ ===
+# <code>{define}</code>の動的置換が行われます
+# <code><#</code> <code>#></code>及び<code><@</code> <code>@></code>が書式化されます
+# <code>'+'</code>をセパレータとして分割されます
+# 分割された各要素がトリミングされます（項目名と<code>'+'</code>前後の空白が削られます
+# 要素が<code>@</code>で始まればチェインファイル名として取得、各行を結合し、1.に再帰します<br/><code>_</code>ならアドレスネーミングを解決し、それ以外はエスケープシーケンスが解釈されます<br/>''※<code>@</code>によるチェインファイル指定は6.1以前からの明文化されていない仕様です''
+# 各要素が連結され最終的な項目名になります
+<blockquote>これは<code><#</code> <code>#></code>及び<code><@</code> <code>@></code>が単なるアドレスネーミングの糖衣構文ではない事を示します<br/>
+<code>'+'</code>より先に解釈され<code>'+'</code>が不要であり、<code><#</code> <code>#></code>をアドレスネーミングの引数としたり<br/>
+<code><@</code> <code>@></code>でアドレスネーミングをスイッチする等、柔軟性に富んだ項目名が生成可能です<br/>
+''※<code>_fmt</code>は<code><#</code> <code>#></code>と違い<code>GetAddress</code>で計算され即値ならオフセットが掛かる事にも注意''</blockquote>
+
+=== アドレスネーミングによる現在値の表示は控える ===
+かねてより項目の現在値をアドレスネーミングで表示しようとするSSGが多く見受けられます<br/>
+しかしこれは利用時に表示を切り換えられず、現在値もツリーに表示すると2重描写されます<br/>
+そればかりか<code>[enabled]</code>によるアクセス制御も効かないので、必要最低限に留めてください<br/>
+特に数値の書式化は文字列参照でない限り、アクセスエラーが発生しても解りづらくなります
