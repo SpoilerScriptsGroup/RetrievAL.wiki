@@ -259,7 +259,8 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 <code>6.2</code>なら<code>0</code>→<code>2</code>と変化しますが、<code>6.3</code>以上は<code>1</code>→<code>3</code>となります（<code>FF</code>を加味）<br/>
 これにより反復命令外でも、バイト列の累積オフセットを取得可能となります
 <blockquote>ただし条件付き命令や絶対ジャンプ命令、ネストは現状考慮されていません<br/>
-また<code>終了アドレス-ONのバイト列</code>も反復と共通処理になり<code>$Rel</code>を参照できます</blockquote>
+また<code>終了アドレス-ONのバイト列</code>も反復と共通処理になり<code>$Rel</code>を参照できます<br/>
+最速はRAWバイト列の反復ですが、単純コードもベクトル化で高速化されます</blockquote>
 
 
 == <code>SSG for SpoilerAL ver 6.2</code> ==
