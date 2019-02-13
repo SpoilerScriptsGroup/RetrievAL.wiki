@@ -30,8 +30,8 @@ SpoilerAL自体がリスクウェアですから悪意あるSSGにこそ警戒�
 
 == What's new in SpoilerAL version 6.4? ==
 来歴は[//github.com/sceawung/source/blob/develop/README.md README]をご覧頂くとして、'''version : 6.3'''から動的スコープ変数が導入されました<br/>
-これによりSSG<code>6.2</code>以降でグローバル変数、<code>6.4</code>以降でローカル変数もサポートされます<br/>
-SSGヘッダ<code>6.3</code>以降は動的スコープ変数に備え、'''後述の破壊的な挙動修正も適用します'''<br/>
+これによりSSG<code>6.2</code>以上でグローバル変数、<code>6.4</code>以上でローカル変数もサポートされます<br/>
+SSGヘッダ<code>6.3</code>以上は動的スコープ変数に備え、'''後述の破壊的な挙動修正も適用します'''<br/>
 修正'''version : 6.4'''以降は多段適用式（<code>replace</code>, <code>enabled</code>, <code>scope</code>）を定義順に参照します
 <blockquote>6.2以前は属性アドレス順≒アロケータ依存、6.3はソートが不完全…6.4で保証されます</blockquote>
 
@@ -46,7 +46,7 @@ SSGヘッダ<code>6.3</code>以降は動的スコープ変数に備え、'''後�
 |}
 
 またマイナー要素として<code>menu.ini</code>の<code>[File]</code>を省略した行はSSGを開くコマンドになる他<br/>
-表示メニューから現在値の描写を設定でき、SSG<code>6.2</code>以降ではアドレス演算子も追加され<br/>
+表示メニューから現在値の描写を設定でき、SSG<code>6.2</code>以上ではアドレス演算子も追加され<br/>
 その上アドレスネーミングは文字列もエラー時の代替え文字列に続き書式を指定できます<br/>
 <code>[repeat]</code>の<code>終了値</code>も省略可能になり、それは<code>開始値</code>を<code>終了値</code>に、<code>開始値</code>は<code>0</code>にします
 <blockquote>ANSIコードページ以外をフォーマットする場合、<code>%s</code>ではなく<code>%S</code>を使用してください</blockquote>
@@ -150,7 +150,7 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 
 順序も修正され、<code>条件式</code>→<code>書き込むアドレス</code>と記述通りの評価になります
 <blockquote>従来は<code>書き込むアドレス</code>==<code>0</code>⇒<code>条件式</code>ごと丸々スルーされていました<br/>
-<code>6.2</code>以前で書き込まず抜ける節は<code>書き込むアドレス</code>を<code>-1</code>等とします</blockquote>
+<code>6.2</code>以下で書き込まず抜ける節は<code>書き込むアドレス</code>を<code>-1</code>等とします</blockquote>
 
 この修正は項目で有効条件が無効になる書き込みを行おうとした場合に<br/>
 書き込みが成功したとしても<code>[funnel]</code>が付随しない問題を解消しつつ<br/>
@@ -158,10 +158,10 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 
 最初に記述され<code>$Val</code>を唯一参照できる条件式から評価を行う事で <br/>
 スコープ変数などへの代入・参照順序を明確化する狙いもあります<br/>
-また<code>$Val</code>はSSGヘッダ<code>6.2</code>以前と<code>6.3</code>以降で些か値が異なります
+また<code>$Val</code>はSSGヘッダ<code>6.2</code>以下と<code>6.3</code>以上で些か値が変化します
 
 {|
-!$Type!!項目!!$Addr!!<code>6.2</code>以前の<code>$Val</code>!!<code>6.3</code>以降の<code>$Val</code>
+!$Type!!項目!!$Addr!!<code>6.2</code>以下の<code>$Val</code>!!<code>6.3</code>以上の<code>$Val</code>
 |-
 |<code> 2</code>||calc    ||絶対  ||<code>[io_fep]</code>適用後の値||<code>[io_fep]</code>適用前の値
 |-
@@ -205,7 +205,7 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 ※キャッシュの一意性担保はエラー時の代替え文字列による差別化が有効</blockquote>
 
 === <code>[group]</code> ===
-既存タグですが、SSGヘッダ<code>6.3</code>以降だと重複定義時の扱いを若干変更します<br/>
+既存タグですが、SSGヘッダ<code>6.3</code>以上だと重複定義時の扱いを若干変更します<br/>
 同名<code>[involve]</code>の多重定義は従来から可能なものの、既存<code>[group]</code>の扱いは<br/>
 同SSL内で再定義されたら上書き、多重定義時は破棄されるという実装でした
 <blockquote><code>[involve]</code>はファイル名と同様case-insensitive、<code>[group]</code>はcase-sensitive</blockquote>
@@ -399,7 +399,7 @@ Microsoft Developer Networkにも[//msdn.microsoft.com/library/ms810466 ヒー�
 <blockquote>HowToSSGの処理リスト.LSTにおける3行目は4行目にオーバーライドされます</blockquote>
 
 === ファンネルファイルの評価方式 ===
-SSGヘッダ<code>6.2</code>以前では、項目に<code>[enabled]</code>が掛かっていれば再評価され<br/>
+SSGヘッダ<code>6.2</code>以下では、項目に<code>[enabled]</code>が掛かっていれば再評価され<br/>
 また<code>条件式</code>よりも後に記述される<code>書き込むアドレス</code>が先に評価されます<br/>
 '''その結果が<code>0</code>であると<code>条件式</code>の評価も<code>バイト列</code>の評価もスキップされます'''
 
@@ -409,7 +409,7 @@ SSGヘッダ<code>6.2</code>以前では、項目に<code>[enabled]</code>が掛
 使用例も見られないため、修正パッチでのサポートは限定的です
 
 === リスト抽出テクニック ===
-<code>nocache</code>及び<code>6.3</code>以降のリスト抽出は<code>1行の最大文字数</code>/<code>行数</code>/<code>ステップサイズ</code>にも式が書けます<br/>
+<code>nocache</code>及び<code>6.3</code>以上のリスト抽出は<code>1行の最大文字数</code>/<code>行数</code>/<code>ステップサイズ</code>にも式が書けます<br/>
 <code>[allocate]</code>したメモリにアドレス部で制御文、組み込み関数、間接書込などを使い構築すれば<br/>
 従来の固定長&一定公差を脱却できます。アドレス変数<code>$List</code>も使え、除算は括弧内で行います
 <blockquote>実はアドレスネーミングと同じく必要な接頭辞は<code>_</code>だけで、<code>mem</code>のくだりは検証されません</blockquote>
