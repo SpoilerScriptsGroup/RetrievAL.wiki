@@ -6,14 +6,14 @@ HowToSSGに則り、<code>[subject]</code>を''項目''、<code>[attribute]</cod
 
 
 == Troubleshooting ==
-※一部のセキュリティソフトでマルウェアとして検出されるのは仕様です<br/>
-特にBitDefender系は酷く、Razy・Graftor・Jaikの各亜種と判定されますが<br/>
-概ねアプリケーション動作と関係ない部分に反応しており対処が困難です<br/>
-修正パッチを除外するか、誤検出報告を行う、乗り換え等をお奨めします<br/>
-SpoilerAL自体がリスクウェアですから悪意あるSSGにこそ警戒して下さい
+<q>※一部のセキュリティソフトでマルウェアとして検出されるのは仕様です
+特にBitDefender系は酷く、Razy・Graftor・Jaikの各亜種と判定されますが
+概ねアプリケーション動作と関係ない部分に反応しており対処が困難です
+修正パッチを除外するか、誤検出報告を行う、乗り換え等をお奨めします
+SpoilerAL自体がリスクウェアですから悪意あるSSGにこそ警戒して下さい</q>
 
-<blockquote>アクセスが拒否されました。</blockquote>
-* SpoilerALを管理者として実行してください<br/>'''ユーザーアカウント制御（UAC）は無効にせず、暗転しないも選ばないでください'''<br/>''パフォーマンス上の問題がある場合はやむを得ませんが、デスクトップが保護されません''
+;アクセスが拒否されました。
+: SpoilerALを管理者として実行してください<br/>'''ユーザーアカウント制御（UAC）は無効にせず、暗転しないも選ばないでください'''<br/>''パフォーマンス上の問題がある場合はやむを得ませんが、デスクトップが保護されません''
 
 <blockquote>パラメーターが間違っています。</blockquote>
 * 対象のプロセスが起動していないか、プロセス指定に不備があります
@@ -111,7 +111,7 @@ SSGロード時における静的展開ゆえ、例外は<code>[repeat]</code>�
 外側の同名変数は隠蔽され、スコープ毎に異なる値を保持する事も可能です
 
 アドレスコーディングからは<code>@変数名</code>として参照しますが、特筆すべき点として<br/>
-ダイナミックスコープ、通常変数へのインポート、変数名の衝突が挙げられます
+ダイナミックスコープ、通常変数へのインポート<s>、変数名の衝突</s>が挙げられます
 
 ```posh
 [offset]_MName::nul + @diff,これも「version : 6.3」以降の新構文
@@ -139,12 +139,12 @@ SSGロード時における静的展開ゆえ、例外は<code>[repeat]</code>�
 これにより同コード中の参照が簡略化され、評価完了を示す番兵にも活用できます
 <blockquote>スコープ変数のアドレス取得は、コード末尾か<code>return</code>時のみ参照元を返します</blockquote>
 
-変数名の衝突は<code>[scope]</code>が<code>[adjustment]heap</code>の流用で実装される事に起因します<br/>
+<s>変数名の衝突は<code>[scope]</code>が<code>[adjustment]heap</code>の流用で実装される事に起因します<br/>
 <code>[adjustment]heap</code>は<code>heap番号</code>をキーに<code>開始アドレス</code>と<code>終端アドレス</code>を持つ辞書です<br/>
 即ち32bitキーと32bit×2＝64bitデータを蓄積できますが、変数名を32bitキーとするに<br/>
 [//docs.microsoft.com/cpp/porting/fix-your-dependencies-on-library-internals#hashseq FNV-1aハッシュ]を直接採用し、本来は衝突時に行う完全比較を省略してしまいました<br/>
-動的スコープ変数名は[//softwareengineering.stackexchange.com/questions/49550/which-hashing-algorithm-is-best-for-uniqueness-and-speed#145633 アルゴリズムに因って混同される組み合わせ]が稀に存在します
-
+動的スコープ変数名は[//softwareengineering.stackexchange.com/questions/49550/which-hashing-algorithm-is-best-for-uniqueness-and-speed#145633 アルゴリズムに因って混同される組み合わせ]が稀に存在します</s>
+<blockquote>この制約は<code>2020.07.30</code>バージョンからアルゴリズム変更により解消されました</blockquote>
 
 == <code>SSG for SpoilerAL ver 6.3</code> ==
 SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の低減を目的として<br/>
