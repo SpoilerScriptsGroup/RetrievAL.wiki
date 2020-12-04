@@ -29,7 +29,7 @@ SpoilerAL自体がリスクウェアですから悪意あるSSGにこそ警戒�
 
 
 == What's new in SpoilerAL version 6.4? ==
-来歴は[//github.com/sceawung/source/blob/develop/README.md README]をご覧頂くとして、'''version : 6.3'''から動的スコープ変数が導入されました<br/>
+来歴は[/SpoilerScriptsGroup/RetrievAL/blob/develop/README.md README]をご覧頂くとして、'''version : 6.3'''から動的スコープ変数が導入されました<br/>
 これによりSSG<code>6.2</code>以上でグローバル変数、<code>6.4</code>以上でローカル変数もサポートされます<br/>
 SSGヘッダ<code>6.3</code>以上は動的スコープ変数に備え、'''後述の破壊的な挙動修正も適用します'''<br/>
 修正'''version : 6.4'''以降は多段適用式（<code>replace</code>, <code>enabled</code>, <code>scope</code>）を定義順に参照します
@@ -208,6 +208,9 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 アドレスかステップサイズが<code>0</code>なら何れにしてもキャッシュは働きません<br/>
 ※キャッシュの一意性担保はエラー時の代替え文字列による差別化が有効</blockquote>
 
+また<code>2020.08.10</code>以降、<code>[funnel]</code>及び<code>[io_fep]</code>は多段ネストに対応します<br/>
+<code>[io_fep]</code>出力時のみ外側から計算され、それ以外は内側から適用されます
+
 === <code>[group]</code> ===
 既存タグですが、SSGヘッダ<code>6.3</code>以上だと重複定義時の扱いを若干変更します<br/>
 同名<code>[involve]</code>の多重定義は従来から可能なものの、既存<code>[group]</code>の扱いは<br/>
@@ -284,7 +287,8 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 == <code>SSG for SpoilerAL ver 6.2</code> ==
 動的スコープ変数が登場しようとも、従来の構文が遺物となる訳ではありません<br/>
 実装により役割は異なりますし、導入に伴い新たな光明を得るタグもあるでしょう<br/>
-この節では修正パッチの実装を踏まえ、既存タグとの関連性を鑑みましょう
+この節では修正パッチの実装を踏まえ、既存タグとの関連性を鑑みましょう<br/>
+CRTライクな関数群については膨大な数になるので[/SpoilerScriptsGroup/RetrievAL/blob/develop/SpoilerAL-winmm.dll/Parsing/Parsing.c#L270-L346 ソース]を参照してください
 
 === <code>$8</code> <code>$$</code> ===
 <code>2019.02.12</code>以降、置き換え型バイト列が拡張され<code>0</code>～<code>8</code>バイトに対応します<br/>
