@@ -290,6 +290,12 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 この節では修正パッチの実装を踏まえ、既存タグとの連携性などを鑑みましょう<br/>
 CRTライクな関数群については膨大な数になるので[/SpoilerScriptsGroup/RetrievAL/blob/develop/SpoilerAL-winmm.dll/Parsing/Parsing.c#L270-L346 ソース]を参照してください
 
+=== <code>[child_rw]</code> ===
+この既存属性は<code>2020.08.10</code>以降、分割項目用に3パラメータへ拡張されます<br/>
+2番目のパラメータは一括書き換えを分割項目が含まれていても有効化するか<br/>
+3番目は有効時に分割項目後も書き換えを続けるか<code>true</code>/<code>false</code>で設定します<br/>
+既定値はヘッダ<code>6.4</code>未満なら<code>true,false,true</code>、以降は<code>true,true,true</code>です
+
 === <code>[attach]</code><code>[/attach]</code> <code>[detach]</code><code>[/detach]</code> ===
 対象プロセスの捕捉・解放時に実行されるコードを複数行記述できます<br/>
 記述位置で属性配列を取得して保持し、参照基点にします（項目と同様）<br/>
