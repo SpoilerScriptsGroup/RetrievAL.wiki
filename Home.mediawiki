@@ -215,7 +215,13 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 既存タグですが、SSGヘッダ<code>6.3</code>以上だと重複定義時の扱いを若干変更します<br/>
 同名<code>[involve]</code>の多重定義は従来から可能なものの、既存<code>[group]</code>の扱いは<br/>
 同SSL内で再定義されたら上書き、多重定義時は破棄されるという実装でした
-<blockquote><code>[involve]</code>はファイル名と同様case-insensitive、<code>[group]</code>はcase-sensitive</blockquote>
+<blockquote><code>[involve]</code>はファイル名と同様case-insensitive、<code>[group]</code>はcase-sensitive<br/>
+※多重定義時の挙動は仕様ではなく、作者の誤解によるものと推察される<br/>
+ソースのコメントには「グループ名も同じ場合は上書きとなる」とあるが<br/>
+<code>std::map::insert</code>が使用されており、これは既存のキーを上書きしない<br/>
+それに因ってリスト抽出も「毎回読み直す」は行うが、破棄されていた<br/>
+修正パッチはキャッシュ機構も是正し、<code>nocache</code>リストのみを読み直す
+</blockquote>
 
 それを多重定義時も上書きにし、<code>6.3</code>で再定義された際は末尾へ追加します<br/>
 この修正で<code>[group]</code>の分割定義が可能となり、更なる柔軟性も期待できます
