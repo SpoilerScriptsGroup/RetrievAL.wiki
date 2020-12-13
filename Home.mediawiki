@@ -317,6 +317,18 @@ CRTライクな関数群については膨大な数になるので[/SpoilerScrip
 3番目は有効時に分割項目後も書き換えを続けるか<code>true</code>/<code>false</code>で設定します<br/>
 既定値はヘッダ<code>6.4</code>未満なら<code>true,false,true</code>、以降は<code>true,true,true</code>です
 
+=== <code>[group]</code> ===
+<code>6.3</code>節では重複定義時の取り扱い説明でしたが、もう一つ拡張機能があり<br/>
+グループ名を<code>func()</code>の様にして記述するとユーザー関数を定義できます<br/>
+引数なしでも括弧が必須で、仮引数はその中へカンマで区切り宣言します<br/>
+アドレスコーディングの分割を彷彿とさせますが、コード中から呼び出せ<br/>
+<code>@</code>不要の<code>ssl->func()</code>とし、<code>{define}</code>埋め込みと違い変数は独立します
+<blockquote>ユーザー定義関数のコードは、1度実行されると抽象構文木をキャッシュし<br/>
+次回以降の呼び出しを効率化しますが、<code>{define}</code>変容時は再解析されます<br/>
+属性参照は項目ベースなので、次第によって別のキャッシュを生成します</blockquote>
+可変長引数も一応、<code>$1</code>～<code>$9</code>迄の残余引数と<code>$0</code>でその数を参照できます<br/>
+実引数が少なくても仮引数は<code>0</code>と成るだけ故に、それ任せという手法も有
+
 === <code>[attach]</code><code>[/attach]</code> <code>[detach]</code><code>[/detach]</code> ===
 対象プロセスの捕捉・解放時に実行されるコードを複数行記述できます<br/>
 記述位置で属性配列を取得して保持し、参照基点にします（項目と同様）<br/>
