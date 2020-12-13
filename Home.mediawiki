@@ -297,7 +297,7 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 文字列はダブルクォートで括り、最初の<code>case</code>がそうなら文字列比較モードに<br/>
 文字列リテラルはプリフィックスが<code>u</code>ならワイド文字、<code>u8</code>ならUTF-8と判定<br/>
 <code>break</code>されなければフォールスルーしますが、<code>goto case</code>'''*32bit'''も使えます
-<blockquote><code>switch</code>直下の<code>continue</code>はループに作用し、PHPと違って<code>break</code>扱いしません<br/>
+<blockquote><code>switch</code>中でも<code>continue</code>はループに作用し、PHPと違って<code>break</code>扱いしません<br/>
 ネストした<code>switch</code>内を除き、ブロック内へも飛び込めるC言語に近い実装です</blockquote>
 
 == <code>SSG for SpoilerAL ver 6.2</code> ==
