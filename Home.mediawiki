@@ -208,15 +208,12 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 アドレスかステップサイズが<code>0</code>なら何れにしてもキャッシュは働きません<br/>
 ※キャッシュの一意性担保はエラー時の代替え文字列による差別化が有効</blockquote>
 
-また<code>2020.08.10</code>以降、<code>[funnel]</code>及び<code>[io_fep]</code>は多段ネストに対応します<br/>
-<code>[io_fep]</code>出力時のみ外側から計算され、それ以外は内側から適用されます
-
 === <code>[group]</code> ===
 既存タグですが、SSGヘッダ<code>6.3</code>以上だと重複定義時の扱いを若干変更します<br/>
 同名<code>[involve]</code>の多重定義は従来から可能なものの、既存<code>[group]</code>の扱いは<br/>
 同SSL内で再定義されたら上書き、多重定義時は破棄されるという実装でした
 <blockquote><code>[involve]</code>はファイル名と同様case-insensitive、<code>[group]</code>はcase-sensitive<br/>
-※多重定義時の挙動は仕様ではなく、作者の誤解によるものと推察される<br/>
+※多重定義時の挙動は仕様ではなくAL作者の誤解によるものと推察される<br/>
 ソースのコメントには「グループ名も同じ場合は上書きとなる」とあるが<br/>
 <code>std::map::insert</code>が使用されており、これは既存のキーを上書きしない<br/>
 それに因ってリスト抽出も「毎回読み直す」は行うが、破棄されていた<br/>
@@ -290,6 +287,19 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 [subject]反復例３:toggle,_Memory::0,*[ 0x1000 :: $4 $Rel >> 2 $$ *]
 ```
 
+=== <code>[funnel]</code> <code>[io_fep]</code> ===
+これら既存タグは<code>2020.08.10</code>以降、<code>6.3</code>以上で多段にすると重ね掛けします<br/>
+<code>[io_fep]</code>出力時のみ外側から計算され、それ以外は内側から適用されます
+
+=== <code>switch</code>文 ===
+<code>2020.12.13</code>以降、予約語と変数名の衝突を考慮し<code>6.3</code>以上で有効化されます<br/>
+例によって<code>case</code>ラベルで適正なのは'''32bit'''定数値か文字列リテラルのみです<br/>
+文字列はダブルクォートで括り、最初の<code>case</code>がそうなら文字列比較モードに<br/>
+文字列リテラルはプリフィックスが<code>u</code>ならワイド文字、<code>u8</code>ならUTF-8と判定<br/>
+<code>break</code>されなければフォールスルーしますが、<code>goto case</code>'''*32bit'''も使えます
+<blockquote><code>switch</code>直下の<code>continue</code>はループに作用し、PHPと違って<code>break</code>扱いしません<br/>
+ネストした<code>switch</code>内を除き、ブロック内へも飛び込めるC言語に近い実装です</blockquote>
+
 == <code>SSG for SpoilerAL ver 6.2</code> ==
 動的スコープ変数が登場しようとも、従来の構文が遺物となる訳ではありません<br/>
 実装により役割は異なりますし、導入に伴い新たな光明を得るタグもあるでしょう<br/>
@@ -298,8 +308,8 @@ CRTライクな関数群については膨大な数になるので[/SpoilerScrip
 
 === <code>goto</code>文 ===
 <code>2020.12.11</code>以降で有効な命令となり、<code>goto LABEL;</code>は<code>LABEL:</code>へ飛びます<br/>
-実装上ステートメント中に飛べますが、基本は文単位で使用してください<br/>
-ラベル記号がコロンになっているので、三項演算子内へは記述できません
+実装上ステートメント中へ飛べますが、基本は文単位で使用してください<br/>
+ラベル記号がコロンになっているため、三項演算子内にも記述できません
 
 === <code>[child_rw]</code> ===
 この既存属性は<code>2020.08.10</code>以降、分割項目用に3パラメータへ拡張されます<br/>
