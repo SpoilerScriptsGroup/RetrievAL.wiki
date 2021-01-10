@@ -300,6 +300,14 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 <blockquote><code>switch</code>中でも<code>continue</code>はループに作用し、PHPと違って<code>break</code>扱いしません<br/>
 ネストした<code>switch</code>内を除き、ブロック内へも飛び込めるC言語に近い実装です</blockquote>
 
+=== <code>*</code> ===
+<code>6.2</code>以降で使える<code>[:</code><code>:]</code>と同等の演算子ですが、間接代入が実装されて以降<br/>
+実数モードでfloat読み込み、書き込み時はdouble下位という不整合が長く続き<br/>
+整合性のため<code>2020.01.10</code>よりオペランドサイズで型変換なしに修正されました<br/>
+後方互換として<code>[:</code><code>:]</code>の読み書きは統一されず、<code>6.3</code>未満なら全て非修正です<br/>
+実数モード間接演算は<code>[:</code><code>:I]</code>や<code>[:</code><code>:R]</code>、<code>[:</code><code>:F]</code>など型指定を推奨しますが<br/>
+互換性問題は<code>6.3</code>以降でも64bitオペランド時なので整数モードだと限定的です
+
 == <code>SSG for SpoilerAL ver 6.2</code> ==
 動的スコープ変数が登場しようとも、従来の構文が遺物となる訳ではありません<br/>
 実装により役割は異なりますし、導入に伴い新たな光明を得るタグもあるでしょう<br/>
