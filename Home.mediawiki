@@ -300,7 +300,7 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 <blockquote><code>switch</code>中でも<code>continue</code>はループに作用し、PHPと違って<code>break</code>扱いしません<br/>
 ネストした<code>switch</code>内を除き、ブロック内へも飛び込めるC言語に近い実装です</blockquote>
 
-=== <code>*</code> ===
+=== <code>*</code>間接演算子 ===
 <code>6.2</code>以降で使える<code>[:</code><code>:]</code>と同等の演算子ですが、間接代入が実装されて以降<br/>
 実数モードでfloat読み込み、書き込み時はdouble下位という不整合が長く続き<br/>
 整合性のため<code>2020.01.10</code>よりオペランドサイズで型変換なしに修正されました<br/>
