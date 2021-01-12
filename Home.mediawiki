@@ -301,10 +301,10 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 ネストした<code>switch</code>内を除き、ブロック内へも飛び込めるC言語に近い実装です</blockquote>
 
 === <code>*</code>間接演算子 ===
-<code>6.2</code>以降で使える<code>[:</code><code>:]</code>と同等の演算子ですが、間接代入が実装されて以降<br/>
-実数モードでfloat読み込み、書き込み時はdouble下位という不整合が長く続き<br/>
-整合性のため<code>2020.01.10</code>よりオペランドサイズで型変換なしに修正されました<br/>
-後方互換として<code>[:</code><code>:]</code>の読み書きは統一されず、<code>6.3</code>未満なら全て非修正です<br/>
+<code>6.2</code>以上で使える<code>[:</code><code>:]</code>と同等の演算子ですが、間接代入が実装されて以来<br/>
+実数モードでの読み書きが<code>float</code>/<code>double</code>下位という不整合状態だったので<br/>
+<code>2021.01.10</code>から整合性のため<code>6.3</code>以上はオペランドサイズに修正されました<br/>
+<code>2021.01.12</code>以降は実数モード<code>[:</code><code>:]</code>の不整合も全Verで<code>float</code>へ統一されます<br/>
 実数モード間接演算は<code>[:</code><code>:I]</code>や<code>[:</code><code>:R]</code>、<code>[:</code><code>:F]</code>など型指定を推奨しますが<br/>
 互換性問題は<code>6.3</code>以降でも64bitオペランド時なので整数モードだと限定的です
 
