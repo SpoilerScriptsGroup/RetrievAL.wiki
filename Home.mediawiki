@@ -25,8 +25,8 @@ SpoilerAL自体がリスクウェアですから悪意あるSSGにこそ警戒�
 <blockquote>この操作を完了するのに十分な記憶域がありません。</blockquote>
 * <code>[repeat]</code>で<code>終了値</code>が省略されており、お使いのパッチが旧式版と思われます
 
-<blockquote>Failed to HeapValidate.</blockquote>
-* SSGを閉じる際、SpoilerALがクラッシュしSSGデバッグモードで斯様に表示されるならば<br/><code>[allocate]</code>でローカルに確保されたメモリ上へバッファオーバーランが発生しています<br/>おそらく本体の不具合ではありません。適正なメモリサイズ等にSSGを修正してください
+<blockquote>割り当てチェーンに無効なリンク ポインターがありました</blockquote>
+* SSGデバッグモードでこのメッセージが表示される場合、<code>[allocate]</code>等によって<br/>ローカル確保されたメモリ上へオーバーランが発生し、ヒープが破損しています<br/>おそらく本体の不具合ではありません。サイズや宛先などSSGの修正が必要です
 
 
 == What's new in SpoilerAL version 6.4? ==
@@ -40,20 +40,20 @@ SSGヘッダは更新を促すものでしたが、修正パッチはマイナ�
 {|
 !ver!!ヘッダ選択の目安
 |-
-|<code>6.2</code>||コードパーサの演算順序修正を筆頭に、組み込み関数や新構文を適用します
+|<code>6.2</code>||コードパーサの演算順序修正を筆頭に、組み込み関数や新構文を導入します
 |-
-|<code>6.3</code>||上記の整合性を高める為、互換性を失う破壊的な手順修正なども適用します
+|<code>6.3</code>||上記との整合性を図る為、互換性を失う破壊的な手順修正なども適用します
 |-
 |<code>6.4</code>||諸問題から仕様の定まっていない試験的な機能も含め、全てを有効化します
 |}
+<blockquote>修正パッチの式解析はMSVCを参考にリベースされ一部にPython文法も取り入れています<br/>三項演算子は右結合であり、x86由来の命令や、CRTを模倣した関数も多数追加されます</blockquote>
 
 またマイナー要素として<code>menu.ini</code>の<code>[File]</code>を省略した行はSSGを開くコマンドになる他<br/>
 表示メニューから現在値の描写を設定でき、SSG<code>6.2</code>以上ではアドレス演算子も追加され<br/>
 その上アドレスネーミングは文字列もエラー時の代替え文字列に続き書式を指定できます<br/>
 <code>[repeat]</code>の<code>終了値</code>も省略可能になり、それは<code>開始値</code>を<code>終了値</code>に、<code>開始値</code>は<code>0</code>にします
-<blockquote>ANSIコードページ以外をフォーマットする場合、<code>%s</code>ではなく<code>%S</code>を使用してください</blockquote>
+<blockquote>ANSIコードページ以外の書式化は、ナロー文字列に替わりワイド文字列が渡されます<br/>その為<code>%s</code>ではなく<code>%ls</code>（C言語標準）又は<code>%S</code>（ベンダー拡張）を使用してください</blockquote>
 以降に挙げる記述例の対象は<code>[process]<TApplication> *SpoilerAL :SpoilerAL.exe</code>です
-
 
 == <code>SSG for SpoilerAL ver 6.4</code> ==
 SSGバージョン<code>6.4</code>を宣言すると<code>dir</code>のパラメータが試験的に拡張されます<br/>
@@ -315,8 +315,8 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 実数モード間接演算は<code>[:</code><code>:I]</code>や<code>[:</code><code>:R]</code>、<code>[:</code><code>:F]</code>など型指定を推奨しますが<br/>
 互換性問題は<code>6.3</code>以降でも64bitオペランド時なので整数モードだと限定的です
 <blockquote>実装当時からですが、<code>*</code><code>(</code><code>)</code>と<code>[:</code><code>:]</code>は<code>;</code>を含むと評価順序が異なります<br/>
-実行演算子が前後する為で、順次評価演算子<code>,</code>を区切りにしても良いですが<br/>
-<code>;</code>が必須の制御構造は使えません。後述の関数化または事前計算しましょう</blockquote>
+実行演算子が前後する為で<code>2021.01.18</code>以降はほぼ同等に修正されましたが<br/>
+順次評価演算子<code>,</code>や事前計算、または関数化しましょう（制御構造は不正）</blockquote>
 
 == <code>SSG for SpoilerAL ver 6.2</code> ==
 動的スコープ変数が登場しようとも、従来の構文が遺物となる訳ではありません<br/>
