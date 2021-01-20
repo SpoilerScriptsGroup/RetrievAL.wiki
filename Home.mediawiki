@@ -428,6 +428,10 @@ SSG又はSpoilerALを閉じた時で、同じPIDのプロセスが存在しな�
 当文法の採用により<code>if (1) while (0) break; else 2;</code>は<code>while</code>と結合しますが<br/>
 <code>while (1) if (0) 2; else break;</code>は<code>if</code>と結合し、<code>do-while</code>に<code>;</code>は必須です</blockquote>
 
+=== <code>and</code> <code>or</code> ===
+スクリプト言語などの様な、論理値ではなく最後に評価した値を返す論理演算子です<br/>
+修正パッチで論理演算は短絡評価となり、条件分岐を置き換えられる場合があります<br/>
+
 === <code>[allocate]</code> ===
 HowToSSGの繰り返しになりますが、SpoilerALまたは対象プロセスにメモリを確保します<br/>
 <code>プロテクト</code>==<code>Local</code>⇒SpoilerALで[//msdn.microsoft.com/library/aa366597 <code>HeapAlloc</code>]、対象へは
@@ -442,7 +446,7 @@ HowToSSGの繰り返しになりますが、SpoilerALまたは対象プロセス
 [//www.atmarkit.co.jp/ait/articles/1408/28/news010.html <code>Local</code>はヒープ領域で管理情報も含まれ、オーバーランを起こすとヒープ破壊は深刻です]<br/>
 十分な初期サイズを指定したり、<code>realloc</code>で適切なサイズに設定しながら使用しましょう
 <blockquote>※動的スコープ変数への<code>Memory::</code>アドレス代入は<code>realloc</code>での移動に注意してください<br/>
-Microsoft Developer Networkにも[//msdn.microsoft.com/library/ms810466 ヒープ：喜びと苦悩]や[//docs.microsoft.com/windows/desktop/Memory/comparing-memory-allocation-methods メモリAPI比較]と記事があります</blockquote>
+Microsoft Developer Networkにも[//docs.microsoft.com/previous-versions/technical-document/ms810466(v=msdn.10) ヒープ：喜びと苦悩]や[//docs.microsoft.com/windows/desktop/Memory/comparing-memory-allocation-methods メモリAPI比較]と記事があります</blockquote>
 
 === <code>[define]</code> ===
 ''C/C++'' におけるプリプロセッサマクロを模した、引数なしマクロといった機能です<br/>
