@@ -424,8 +424,9 @@ SSG又はSpoilerALを閉じた時で、同じPIDのプロセスが存在しな�
 試験的な<code>for-else</code>文が正規化され、<code>for</code>以外のループにも<code>else</code>節を定義できます<br/>
 これは[//docs.python.org/ja/3/reference/compound_stmts.html#the-while-statement Pythonの文法]を取り入れたもので、ループ条件が偽となった時に実行されます<br/>
 つまりループが<code>break</code>されずに終了した時、1度だけ実行されるブロックとなります
-<blockquote>ループをブロックとして括弧で囲まない場合、<code>if</code>文との隣接に注意してください<br/>
-ステートメントブロックの括弧に<code>;</code>は不要ですが、<code>do-while</code>の末尾には必須です</blockquote>
+<blockquote>丸括弧でステートメントブロックを形成しない場合、then節に注意してください<br/>
+当文法の採用により<code>if (1) while (0) break; else 2;</code>は<code>while</code>と結合しますが<br/>
+<code>while (1) if (0) 2; else break;</code>は<code>if</code>と結合し、<code>do-while</code>に<code>;</code>は必須です</blockquote>
 
 === <code>[allocate]</code> ===
 HowToSSGの繰り返しになりますが、SpoilerALまたは対象プロセスにメモリを確保します<br/>
