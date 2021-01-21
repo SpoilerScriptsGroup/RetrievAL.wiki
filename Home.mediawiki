@@ -324,6 +324,16 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 この節では修正パッチの実装を踏まえ、既存タグとの連携性などを鑑みましょう<br/>
 CRTライクな関数群については膨大な数になるので[/SpoilerScriptsGroup/RetrievAL/blob/develop/SpoilerAL-winmm.dll/Parsing/Parsing.c#L258-L354 ソース]を参照してください
 
+=== <code>{</code> <code>}</code> ===
+大抵の言語で複合ステートメント、所謂ブロックを記述する文法になりますが<br/>
+修正パッチは制御構造より先に<code>[define]</code>が実装された為、その参照専用でした<br/>
+しかし定義名のトリムが定義時のみで、参照時は無しという実装の抜け道から<br/>
+<code>2021.01.21</code>以降は<code>{</code><code>}</code>を複合ステートメントと認識するように変更しました<br/>
+元々パーサが波括弧を読み取るのは置換漏れ、即ち未定義参照という事ですが<br/>
+保険として直後が空白文字である<code>{</code>のみ認識し、それ以外はエラーになります
+<blockquote>※改行はSSGロード時に取り除かれるので、直後で改行後はインデントが必要<br/>
+従来の未定義参照を<code>0</code>と解析していた部分も、同じくパースエラーとなります</blockquote>
+
 === <code>[process]</code> <code>?</code> ===
 <code>2021.01.17</code>より正式実装され、対象のプロセスをコマンドラインで限定します<br/>
 <code>:</code>や<code>*</code>よろしく、後ろに続けてコマンドラインに含まれる文字列を指定します<br/>
@@ -424,7 +434,7 @@ SSG又はSpoilerALを閉じた時で、同じPIDのプロセスが存在しな�
 試験的な<code>for-else</code>文が正規化され、<code>for</code>以外のループにも<code>else</code>節を定義できます<br/>
 これは[//docs.python.org/ja/3/reference/compound_stmts.html#the-while-statement Pythonの文法]を取り入れたもので、ループ条件が偽となった時に実行されます<br/>
 つまりループが<code>break</code>されずに終了した時、1度だけ実行されるブロックとなります
-<blockquote>丸括弧でステートメントブロックを形成しない場合、then節に注意してください<br/>
+<blockquote>括弧でステートメントブロックを形成しない場合は、then節に注意してください<br/>
 当文法の採用により<code>if (1) while (0) break; else 2;</code>は<code>while</code>と結合しますが<br/>
 <code>while (1) if (0) 2; else break;</code>は<code>if</code>と結合し、<code>do-while</code>に<code>;</code>は必須です</blockquote>
 
