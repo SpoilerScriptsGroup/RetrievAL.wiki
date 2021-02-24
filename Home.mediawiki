@@ -38,19 +38,41 @@ SpoilerAL自体がリスクウェアですから悪意あるSSGにこそ警戒�
 SSGヘッダ<code>6.3</code>以上は動的スコープ変数に備え、'''後述の破壊的な挙動修正も適用します'''<br/>
 修正'''version : 6.4'''以降は多段適用式（<code>replace</code>, <code>enabled</code>, <code>scope</code>）を定義順に参照します
 <blockquote>6.2以前は属性アドレス順≒アロケータ依存、6.3はソートが不完全…6.4で保証されます</blockquote>
-SSGヘッダは更新を促すものでしたが、修正パッチはマイナーアップデートが多いため<br/>
-専ら新機能のスイッチになります。下記リストと後述セクションを参考にしてください
+=== <code>[script]</code> ===
+<code>2021.0225</code>以降、SSGヘッダを更新用に回帰させる<code>[script]</code>オプションが導入されました<br/>
+推奨ヘッダは<code>SSG for SpoilerAL ver 6.4.2021.0225</code>の様にヘルプ<code>version</code>を記述しつつ<br/>
+<code>[script]fix=3,dir=1,mul=0</code>等も併用し<code>ver</code>相当の機能を制御する形式へと移行されます
+
 {|
-!ver!!ヘッダ選択の目安
+!機能
+|値
+|挙動の概要（詳細については後述のセクションを参照）
 |-
-|<code>6.2</code>||コードパーサの演算順序修正を筆頭に、組み込み関数や新構文を導入します
+|rowspan="2"|<code>fix</code>
+|<code>2</code>
+|従来の<code>6.2</code>：パッチ専用パーサ、コード外<code>{define}</code>解決
 |-
-|<code>6.3</code>||上記の整合性を高める為、互換性を失う破壊的な手順修正なども適用します
+|<code>3</code>
+|従来の<code>6.3</code>：<code>[funnel]</code>・<code>[group]</code>・<code>$Rel</code>・<code>*</code>の正規化<br><code>switch</code>有効化、アドレスネーミングを解決する名称検索
 |-
-|<code>6.4</code>||諸問題から仕様の定まっていない試験的な機能も含め、全てを有効化します
+|<code>dir</code>
+|<code>1</code>
+|<code>dir</code>のイベントハンドラ有効化、<code>fix=3</code>併用で<code>6.4</code>相当<br/>遅延展開時のメモリブロード対策として常用メモリが微増<br><code>[child_rw]</code>で<code>split</code>を含めるかの既定値が<code>true</code>に変化
+|-
+|rowspan="4"|<code>mul</code>
+|<code>0</code>
+|既存属性の多段化を行わない<code>0</code>が全<code>ver</code>における既定値
+|-
+|<code>1</code>
+|ビットフラグ：<code>[funnel]</code>のみを多段適用属性として扱う
+|-
+|<code>2</code>
+|ビットフラグ：<code>[io_fep]</code>のみを多段適用属性として扱う
+|-
+|<code>3</code>
+|上記の組み合わせ：<code>[funnel]</code>及び<code>[io_fep]</code>を多段適用
 |}
 <blockquote>修正パッチの式解析はMSVCを参考にリベースされ一部にPython文法も取り入れています<br/>三項演算子は右結合であり、x86由来の命令や、CRTを模倣した関数も多数追加されます<br/>C言語と異なり引数の<code>,</code>は順次評価演算子の破棄しない実装で、左から右へ評価されます</blockquote>
-
 またマイナー要素として<code>menu.ini</code>の<code>[File]</code>を省略した行はSSGを開くコマンドになる他<br/>
 表示メニューから現在値の描写を設定でき、SSG<code>6.2</code>以上ではアドレス演算子も追加され<br/>
 その上アドレスネーミングは文字列もエラー時の代替え文字列に続き書式を指定できます<br/>
@@ -299,8 +321,9 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 ```
 
 === <code>[funnel]</code> <code>[io_fep]</code> ===
-これら既存タグは<code>2020.08.10</code>以降、<code>6.3</code>以上で多段にすると重ね掛けします<br/>
-<code>[io_fep]</code>出力時のみ外側から計算され、それ以外は内側から適用されます
+<s>これら既存タグは<code>2020.08.10</code>以降<code>6.3</code>以上で多段にすると重ね掛けします<br/>
+<code>[io_fep]</code>出力時のみ外側から計算され、それ以外は内側から適用されます</s>
+<blockquote>この仕様は<code>2021.0225</code>以降、<code>[script]</code>オプションによる機能となりました</blockquote>
 
 === <code>switch</code>文 ===
 <code>2020.12.13</code>以降、予約語と変数名の衝突を考慮し<code>6.3</code>以上で有効化されます<br/>
