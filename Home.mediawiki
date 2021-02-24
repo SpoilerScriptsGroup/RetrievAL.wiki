@@ -340,8 +340,8 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 <code>6.2</code>以上で使える<code>[:</code><code>:]</code>と同等の演算子ですが、間接代入が実装されて以来<br/>
 実数モードでの読み書きが<code>float</code>/<code>double</code>下位という不整合状態だったので<br/>
 <code>2021.01.10</code>から整合性のため<code>6.3</code>以上はオペランドサイズに修正されました<br/>
-<code>2021.01.12</code>以降は実数モード<code>[:</code><code>:]</code>の不整合も全Verで<code>float</code>へ統一されます<br/>
-実数モード間接演算は<code>[:</code><code>:I]</code>や<code>[:</code><code>:R]</code>、<code>[:</code><code>:F]</code>など型指定を推奨しますが<br/>
+<code>2021.01.12</code>以降は実数モード<code>[:</code><code>:]</code>の不整合も全<code>ver</code>で<code>float</code>へ統一します<br/>
+実数モード間接演算は<code>[:</code><code>:I]</code>や<code>[:</code><code>:R]</code>、<code>[:</code><code>:F]</code>など型指定が推奨されます<br/>
 互換性問題は<code>6.3</code>以降でも64bitオペランド時なので整数モードだと限定的です
 <blockquote>実装当時からですが、<code>*</code><code>(</code><code>)</code>と<code>[:</code><code>:]</code>は<code>;</code>を含むと評価順序が異なります<br/>
 実行演算子が前後する為で<code>2021.01.18</code>以降はほぼ同等に修正されましたが<br/>
