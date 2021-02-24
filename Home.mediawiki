@@ -32,7 +32,7 @@ SpoilerAL自体がリスクウェアですから悪意あるSSGにこそ警戒�
 * SSGデバッグモードでこのメッセージが表示される場合、<code>[allocate]</code>等によって<br/>ローカル確保されたメモリ上へオーバーランが発生し、ヒープが破損しています<br/>おそらく本体の不具合ではありません。サイズや宛先などSSGの修正が必要です
 
 
-== What's new in SpoilerAL version 6.4? ==
+== What's new in SpoilerAL version 6.4.2021.0225? ==
 来歴は[/SpoilerScriptsGroup/RetrievAL/blob/develop/README.md README]をご覧頂くとして、'''version : 6.3'''から動的スコープ変数が導入されました<br/>
 これによりSSG<code>6.2</code>以上でグローバル変数、<code>6.4</code>以上でローカル変数もサポートされます<br/>
 SSGヘッダ<code>6.3</code>以上は動的スコープ変数に備え、'''後述の破壊的な挙動修正も適用します'''<br/>
