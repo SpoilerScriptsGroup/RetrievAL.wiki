@@ -38,11 +38,17 @@ SpoilerAL自体がリスクウェアですから悪意あるSSGにこそ警戒�
 SSGヘッダ<code>6.3</code>以上は動的スコープ変数に備え、'''後述の破壊的な挙動修正も適用します'''<br/>
 修正'''version : 6.4'''以降は多段適用式（<code>replace</code>, <code>enabled</code>, <code>scope</code>）を定義順に参照します
 <blockquote>6.2以前は属性アドレス順≒アロケータ依存、6.3はソートが不完全…6.4で保証されます</blockquote>
+
+またマイナー要素として<code>menu.ini</code>の<code>[File]</code>を省略した行はSSGを開くコマンドになる他<br/>
+表示メニューから現在値の描写を設定でき、SSG<code>6.2</code>以上ではアドレス演算子も追加され<br/>
+その上アドレスネーミングは文字列もエラー時の代替え文字列に続き書式を指定できます<br/>
+<code>[repeat]</code>の<code>終了値</code>も省略可能になり、それは<code>開始値</code>を<code>終了値</code>に、<code>開始値</code>は<code>0</code>にします
+<blockquote>ANSIコードページ以外の書式化は、ナロー文字列に替わりワイド文字列が渡されます<br/>その為<code>%s</code>ではなく<code>%ls</code>（C言語標準）又は<code>%S</code>（ベンダー拡張）を使用してください</blockquote>
+
 === <code>[script]</code> ===
 <code>2021.0225</code>以降、SSGヘッダを更新用に回帰させる<code>[script]</code>オプションが導入されました<br/>
 推奨ヘッダは<code>SSG for SpoilerAL ver 6.4.2021.0225</code>の様にヘルプ<code>version</code>を記述しつつ<br/>
 <code>[script]fix=3,dir=1,mul=0</code>等も併用し<code>ver</code>相当の機能を制御する形式へと移行されます
-
 {|
 !機能
 |値
@@ -73,11 +79,7 @@ SSGヘッダ<code>6.3</code>以上は動的スコープ変数に備え、'''後�
 |上記の組み合わせ：<code>[funnel]</code>及び<code>[io_fep]</code>を多段適用
 |}
 <blockquote>修正パッチの式解析はMSVCを参考にリベースされ一部にPython文法も取り入れています<br/>三項演算子は右結合であり、x86由来の命令や、CRTを模倣した関数も多数追加されます<br/>C言語と異なり引数の<code>,</code>は順次評価演算子の破棄しない実装で、左から右へ評価されます</blockquote>
-またマイナー要素として<code>menu.ini</code>の<code>[File]</code>を省略した行はSSGを開くコマンドになる他<br/>
-表示メニューから現在値の描写を設定でき、SSG<code>6.2</code>以上ではアドレス演算子も追加され<br/>
-その上アドレスネーミングは文字列もエラー時の代替え文字列に続き書式を指定できます<br/>
-<code>[repeat]</code>の<code>終了値</code>も省略可能になり、それは<code>開始値</code>を<code>終了値</code>に、<code>開始値</code>は<code>0</code>にします
-<blockquote>ANSIコードページ以外の書式化は、ナロー文字列に替わりワイド文字列が渡されます<br/>その為<code>%s</code>ではなく<code>%ls</code>（C言語標準）又は<code>%S</code>（ベンダー拡張）を使用してください</blockquote>
+
 以降に挙げる記述例の対象は<code>[process]<TApplication> *SpoilerAL :SpoilerAL.exe</code>です
 
 == <code>SSG for SpoilerAL ver 6.4</code> ==
