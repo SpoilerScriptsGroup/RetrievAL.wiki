@@ -61,19 +61,22 @@ SSGヘッダ<code>6.3</code>以上は動的スコープ変数に備え、'''後�
 |<code>3</code>
 |従来の<code>6.3</code>：<code>[funnel]</code>・<code>[group]</code>・<code>$Rel</code>・<code>*</code>の正規化<br><code>switch</code>有効化、アドレスネーミングを解決する名称検索
 |-
-|<code>dir</code>
+|rowspan="2"|<code>dir</code>
+|<code>0</code>
+|<code>dir</code>拡張しない<code>6.4</code>未満での既定値、常用メモリが微減
+|-
 |<code>1</code>
-|<code>dir</code>のイベントハンドラ有効化、<code>fix=3</code>併用で<code>6.4</code>相当<br/>遅延展開時のメモリブロード対策として常用メモリが微増<br><code>[child_rw]</code>で<code>split</code>を含めるかの既定値が<code>true</code>に変化
+|<code>dir</code>のイベントハンドラ有効化、<code>fix=3</code>併用で<code>6.4</code>相当<br/>遅延展開時メモリリーク対策用に属性セットを常に保持<br><code>[child_rw]</code>で<code>split</code>を含めるかの既定値が<code>true</code>に変化
 |-
 |rowspan="4"|<code>mul</code>
 |<code>0</code>
 |既存属性の多段化を行わない<code>0</code>が全<code>ver</code>における既定値
 |-
 |<code>1</code>
-|ビットフラグ：<code>[funnel]</code>のみを多段適用属性として扱う
+|ビットフラグ：多段<code>[funnel]</code>、<code>[error_skip]</code>にも対応
 |-
 |<code>2</code>
-|ビットフラグ：<code>[io_fep]</code>のみを多段適用属性として扱う
+|ビットフラグ：多段<code>[io_fep]</code>、実数=<code>$Type >> 1 == 7</code>
 |-
 |<code>3</code>
 |上記の組み合わせ：<code>[funnel]</code>及び<code>[io_fep]</code>を多段適用
