@@ -76,7 +76,7 @@ SSGヘッダ<code>6.3</code>以上は動的スコープ変数に備え、'''後�
 |ビットフラグ：多段<code>[funnel]</code>、<code>[error_skip]</code>にも対応
 |-
 |<code>2</code>
-|ビットフラグ：多段<code>[io_fep]</code>、実数=<code>$Type >> 1 == 7</code>
+|ビットフラグ：多段<code>[io_fep]</code>、実数は<code>$Type >> 32</code>等
 |-
 |<code>3</code>
 |上記の組み合わせ：<code>[funnel]</code>及び<code>[io_fep]</code>を多段適用
