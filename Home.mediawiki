@@ -350,11 +350,41 @@ SSGバージョン<code>6.3</code>を宣言すると、参照透過性悪化の�
 実行演算子が前後する為で<code>2021.01.18</code>以降はほぼ同等に修正されましたが<br/>
 順次評価演算子<code>,</code>や事前計算、または関数化しましょう（制御構造は不正）</blockquote>
 
+=== <code>項目スコープ変数</code> ===
+<code>2021.08.22</code>より<code>.</code>で始まる変数は、項目単位で保持されるメンバ変数になります<br/>
+同項目でしか参照しないならば、<code>[scope]</code>よりも的確な選択肢に取って代わります<br/>
+SSRファイルの変換式や後述の<code>[if]</code>ディレクティブ条件式では対象項目がないため<br/>
+親ディレクトリ<code>dir</code>があれば、その項目で値の参照と永続的な代入を可能にします
+
+=== <code>可変変数</code> ===
+<code>2021.08.22</code>より<code>$$</code>で始まる変数参照は中身がLocal文字列アドレスと見なされます<br/>
+指し示す文字列が本当の参照変数名になり、コードの一本化を図ることが出来ます<br/>
+記号の都合上PHPと同じ文法にしたので、置き換え型バイト列には使用できません
+
 == <code>SSG for SpoilerAL ver 6.2</code> ==
 動的スコープ変数が登場しようとも、従来の構文が遺物となる訳ではありません<br/>
 実装により役割は異なりますし、導入に伴い新たな光明を得るタグもあるでしょう<br/>
 この節では修正パッチの実装を踏まえ、既存タグとの連携性などを鑑みましょう<br/>
 CRTライクな関数群については膨大な数になるので[/SpoilerScriptsGroup/RetrievAL/blob/develop/SpoilerAL-winmm.dll/Parsing/Parsing.c#L259-L355 ソース]を参照してください
+
+=== <code>[expr]</code> ===
+従来は<code>[variable]</code>属性への追記命令でしたが、<code>2021.08.22</code>より属性外であれば<br/>
+記述された以降、その<code>[group]</code>限定で<code>[subject]</code>の初期化コードとして扱われます<br/>
+項目スコープ変数の設定を想定しており、<code>[/expr]</code>か空の<code>[expr]</code>で無効にします
+
+=== <code>可変関数</code> ===
+<code>2021.08.22</code>より<code>$funcname()</code>としても後述のユーザー定義関数を呼び出せます<br/>
+接頭辞の<code>$</code>は必須で、変数にLocal文字列アドレスを代入しておく必要もあります<br/>
+文字列リテラルを渡して関数ポインタの様にコールバックとする使い方ができます
+<blockquote>※文字列リテラルアドレスはそのコードを抜けると共に寿命が尽きるため注意</blockquote>
+
+=== <code>[if]</code> <code>[elif]</code> <code>[endif]</code> ===
+<code>2021.03.02</code>で正式実装された<code>[subject]</code>の追加を制御できるディレクティブです<br/>
+主に<code>[repeat]</code>、特に<code>6.4</code>の<code>dir</code>版<code>[repeat]</code>遅延展開下での使用を想定しており<br/>
+囲んだ複数行を纏めて制御でき、条件に合わない項目はツリー自体に現れません<br/>
+<code>[repeat]</code>はテキスト変換であり、変換式置換後をSSGファイルとして解釈します<br/>
+その解釈時に評価されるため<code>$Idx</code>を使用しますが、<code>$Addr</code>等は参照できません<br/>
+SSCやSSRのファイル指定を変換式とするより、再帰しないため概ね効率的です
 
 === <code>{</code> <code>}</code> ===
 大抵の言語で複合ステートメント、所謂ブロックを記述する文法になりますが<br/>
